@@ -12,7 +12,7 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
 [![AI Model: Demucs v4](https://img.shields.io/badge/AI_Model-Demucs_v4-gold.svg)](https://github.com/facebookresearch/demucs)
 [![Platform: Chromium](https://img.shields.io/badge/Platform-Chrome%20%7C%20Edge%20%7C%20Brave-orange.svg)]()
-[![Website: Live](https://img.shields.io/badge/Website-Live_Docs-00a86b.svg)](https://saborbz.github.io/naqawa/)
+[![Website: Live](https://img.shields.io/badge/Website-Live_Docs-00a86b.svg)](https://naqawa.pages.dev/)
 
 </div>
 
@@ -24,12 +24,12 @@
 > **A 100% free and open-source browser extension to isolate music and instruments from YouTube videos using AI, with video-audio synchronization.**
 
 ### ✨ Key Features
-- 💻 **Local Processing:** Run directly on your machine using your **CPU** or **NVIDIA GPU (CUDA)** without uploading any data
+- 💻 **Local Processing:** Run directly on your machine using your **CPU** or **NVIDIA GPU (CUDA)** without uploading any data.
 - ⚡ **Synchronization (Drift Guard):** Matches video and audio timing even when seeking, scrubbing, or changing playback speed.
 - 🧠 **AI-Powered (Demucs v4):** Isolates musical instruments with good accuracy while keeping human vocals clear.
-- ☁️ **Cloud Processing Support:** Provides code that enables fast processing using free Google Colab GPUs (Tesla T4 GPU)..
+- ☁️ **Cloud Processing Support:** Provides code that enables fast processing using free Google Colab GPUs (Tesla T4 GPU).
 - 🖥️ **Windows/Linux Compatibility:** The extension works on Windows 10/11, and most Linux distributions.
-  
+
 ### ⚠️ Known Issues & Limitations
 - ⏱️ **Slight Audio-Video Sync Delay:** A minor delay in audio/video synchronization may occur when seeking or fast-forwarding the video.
 - 🎵 **Residual Music Artifacts:** Some background musical tones/artifacts may still be audible, as AI vocal separation is not 100% perfect.
@@ -44,7 +44,7 @@
 
 ### ⚖️ Ethical & Legal Notice (Local Cache)
 - **Not a Downloader:** This tool is strictly a real-time in-browser filter, not an audio downloader.
-- **Obfuscated Storage:** Cached audio files (`.nq`) have scrambled binary headers and cannot be played with media players (VLC, etc.). Tampering with these files for offline hoarding violates the intended purpose of this project.
+- **Encrypted Storage:** Temporary cached audio files (`.nq`) are encrypted, automatically purged after expiry, and cannot be played with standard media players (VLC, etc.). Tampering with these files for offline hoarding violates the intended purpose of this project.
 
 ### 📖 Official Website & Interactive Guide:
 Visit the official website to explore interactive setup commands and full guides:  
@@ -61,8 +61,8 @@ Visit the official website to explore interactive setup commands and full guides
 
 ### ✨ المميزات الرئيسية
 - 💻 **تشغيل محلي بخصوصية مطلقة:** تشغيل مباشر على حاسوبك عبر المعالج (**CPU**) أو كرت الشاشة (**NVIDIA CUDA GPU**) دون رفع أي بيانات.
-- ⚡ **المزامنة (Drift Guard):** تطابق بين الفيديو و الصوت حتى عند التقديم وتغيير سرعات التشغيل.
-- 🧠 **الذكاء اصطناعي (Demucs v4):** عزل الآلات الموسيقية بدقة جيدة مع الحفاظ على نقاء الصوت البشري.
+- ⚡ **المزامنة (Drift Guard):** تطابق بين الفيديو والصوت حتى عند التقديم وتغيير سرعات التشغيل.
+- 🧠 **الذكاء الاصطناعي (Demucs v4):** عزل الآلات الموسيقية بدقة جيدة مع الحفاظ على نقاء الصوت البشري.
 - ☁️ **دعم التشغيل السحابي:** توفير كود برمجي يسمح بمعالجة سريعة عبر كروت شاشة Google Colab مجاناً (Tesla T4 GPU).
 - 🖥️ **توافق Windows/Linux:** تعمل الإضافة على Windows 10 وWindows 11 ومعظم توزيعات Linux.
 
@@ -76,13 +76,13 @@ Visit the official website to explore interactive setup commands and full guides
 3. **فعّل وضع المطور:** فعّل **وضع المطور (Developer mode)** من الزاوية العلوية، ثم اضغط على زر **تحميل حزمة غير مضغوطة (Load unpacked)** واختر مجلد الإضافة.
 
 ### ⚠️ ملاحظة مهمة
-**مبني بمساعدة الذكاء الاصطناعي:** تم وضع فكرة هذا المشروع واختباره وإدارته من قبلي، بينما تم توليد الكود وتصحيح الأخطاء البرمجية بمساعدة أدوات الذكاء الاصطناعي
+**مبني بمساعدة الذكاء الاصطناعي:** تم وضع فكرة هذا المشروع واختباره وإدارته من قبلي، بينما تم توليد الكود وتصحيح الأخطاء البرمجية بمساعدة أدوات الذكاء الاصطناعي.
 
 ### ⚖️ إخلاء مسؤولية واستخدام الكاش المحلي
 - **ليست أداة تنزيل:** هذا المشروع مصمم حصرياً كمرشح صوتي لحظي داخل المتصفح، وليس برنامجاً لسحب أو حفظ المقاطع.
-- **حماية الكاش:** ملفات التخزين المؤقت (`.nq`) تالفة الترويسة برمجياً ولا تعمل على مشغلات الوسائط (مثل VLC). محاولة فكها أو استخراجها واستماعها خارج المتصفح يتعارض كلياً مع الغرض الأخلاقي للمشروع..
+- **حماية الكاش:** ملفات التخزين المؤقت (`.nq`) مشفّرة وتُحذف تلقائياً بعد انتهاء صلاحيتها، ولا تعمل على مشغلات الوسائط التقليدية (مثل VLC). محاولة فكها أو استخراجها والاستماع إليها خارج المتصفح تتعارض كلياً مع الغرض الأخلاقي للمشروع.
 
-### 📖الموقع الرسمي والشرح التفاعلي:
+### 📖 الموقع الرسمي والشرح التفاعلي:
 تفضل بزيارة الموقع الرسمي للاطلاع على الشرح التفاعلي وأوامر التثبيت:  
 👉 **[https://naqawa.pages.dev/](https://naqawa.pages.dev/)**
 

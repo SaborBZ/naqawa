@@ -1,0 +1,9 @@
+fastapi>=0.110,<1
+uvicorn[standard]>=0.27,<1
+yt-dlp[default,curl-cffi,deno]>=2026.1.1
+demucs>=4.0.1
+cryptography>=42.0.0
+soundfile>=0.12.1
+scipy>=1.11.0
+# Install torch/torchaudio for your CPU or CUDA build separately.
+# Windows users without system FFmpeg can also install: imageio-ffmpeg

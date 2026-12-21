@@ -1,40 +1,35 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <!-- 1. ضبط الترميز ومقاسات الشاشة قياسياً -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title id="pageTitle">نقاوة | Naqawa - فصل الموسيقى بالذكاء الاصطناعي</title>
 
-  <!-- 2. تهيئة محركات البحث (SEO) والفهرسة الصريحة -->
-  <meta name="description" content="أداة مفتوحة المصدر ومجانية لعزل الموسيقى عن مقاطع يوتيوب بالذكاء الاصطناعي مع مزامنة كاملة للصوت والصورة.">
+  <meta name="description" content="أداة مفتوحة المصدر ومجانية لإزالة الموسيقى من مقاطع اليوتيوب وShorts بالذكاء الاصطناعي مع مزامنة فورية داخل المتصفح.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://naqawa.pages.dev/">
 
-  <!-- 3. وسوم التواصل الاجتماعي (Open Graph) -->
   <meta property="og:site_name" content="نقاوة | Naqawa">
   <meta property="og:title" content="نقاوة | Naqawa - فصل الموسيقى بالذكاء الاصطناعي">
-  <meta property="og:description" content="أداة مفتوحة المصدر لعزل الموسيقى عن مقاطع يوتيوب بالذكاء الاصطناعي مع مزامنة كاملة للصوت والصورة.">
+  <meta property="og:description" content="أداة مفتوحة المصدر ومجانية لإزالة الموسيقى من مقاطع اليوتيوب وShorts بالذكاء الاصطناعي مع مزامنة فورية داخل المتصفح.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://naqawa.pages.dev/">
   <meta property="og:image" content="https://naqawa.pages.dev/naqawa.png">
 
-  <!-- 4. وسوم منصة X / Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="نقاوة | Naqawa - فصل الموسيقى بالذكاء الاصطناعي">
-  <meta name="twitter:description" content="أداة مفتوحة المصدر لعزل الموسيقى عن مقاطع يوتيوب بالذكاء الاصطناعي مع مزامنة كاملة للصوت والصورة.">
+  <meta name="twitter:description" content="أداة مفتوحة المصدر ومجانية لإزالة الموسيقى من مقاطع اليوتيوب وShorts بالذكاء الاصطناعي مع مزامنة فورية داخل المتصفح.">
   <meta name="twitter:image" content="https://naqawa.pages.dev/naqawa.png">
 
-  <!-- 5. كود Schema المنظم لتعريف محركات البحث بالموقع والأداة -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebSite",
-        "name": "Naqawa",
-        "alternateName": "نقاوة",
+        "name": "نقاوة | Naqawa",
+        "alternateName": ["Naqawa", "نقاوة"],
         "url": "https://naqawa.pages.dev/"
       },
       {
@@ -42,6 +37,7 @@
         "name": "نقاوة | Naqawa",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web Browser, Chromium",
+        "license": "https://opensource.org/licenses/MIT",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -52,7 +48,6 @@
   }
   </script>
 
-  <!-- 6. الأيقونات والخطوط -->
   <link rel="icon" type="image/png" href="naqawa.png">
   <link rel="apple-touch-icon" href="naqawa.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -117,6 +112,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .logo-area {
@@ -140,12 +137,11 @@
       color: #000;
     }
 
-    .logo-text .logo-title,
-    .logo-text h1 {
+    .logo-text .logo-title {
       font-size: 20px;
       font-weight: 900;
       color: var(--gold);
-      display: block;
+      display: inline-block;
     }
 
     .header-actions {
@@ -198,6 +194,7 @@
     .hero {
       padding: 60px 0 45px 0;
       text-align: center;
+      border-top: none;
     }
 
     .hero-badge {
@@ -212,16 +209,14 @@
       margin-bottom: 18px;
     }
 
-    .hero h1,
-    .hero h2 {
+    .hero h1 {
       font-size: 38px;
       font-weight: 900;
       line-height: 1.3;
       margin-bottom: 16px;
     }
 
-    .hero h1 span,
-    .hero h2 span {
+    .hero h1 span {
       background: linear-gradient(135deg, var(--primary-light), var(--gold));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -230,8 +225,8 @@
     .hero p {
       font-size: 17px;
       color: var(--text-muted);
-      max-width: 650px;
-      margin: 0 auto 32px auto;
+      max-width: 680px;
+      margin: 0 auto 30px auto;
     }
 
     .pyramid-container {
@@ -239,11 +234,12 @@
       flex-direction: column;
       align-items: center;
       gap: 14px;
-      max-width: 550px;
+      max-width: 560px;
       margin: 0 auto;
     }
 
-    .pyramid-top {
+    .pyramid-top,
+    .pyramid-danger {
       width: 100%;
     }
 
@@ -253,10 +249,6 @@
       gap: 14px;
       width: 100%;
       flex-wrap: wrap;
-    }
-
-    .pyramid-danger {
-      width: 100%;
     }
 
     .btn {
@@ -345,9 +337,9 @@
 
     .features {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 20px;
-      margin: 40px 0 70px 0;
+      margin: 40px 0 60px 0;
     }
 
     .feature-card {
@@ -424,6 +416,7 @@
       border-bottom: 1px solid var(--card-border);
       font-size: 12px;
       color: var(--text-muted);
+      gap: 10px;
     }
 
     .copy-btn {
@@ -439,6 +432,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      white-space: nowrap;
     }
 
     .copy-btn:hover {
@@ -501,6 +495,61 @@
       border-color: var(--danger);
     }
 
+    .path-presets {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .preset-btn {
+      padding: 6px 12px;
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--gold);
+      color: var(--text-main);
+    }
+
+    .preset-btn.active {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold);
+    }
+
+    .path-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      background: var(--code-bg);
+      color: var(--primary-light);
+      font-family: 'Fira Code', monospace !important;
+      font-size: 13px;
+      direction: ltr;
+      text-align: left;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .path-input:focus {
+      border-color: var(--primary);
+    }
+
+    .path-hint {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
     .instructions-list {
       padding-right: 20px;
       margin: 12px 0;
@@ -537,11 +586,12 @@
     }
 
     .files-detail-box li {
-      padding: 6px 0;
+      padding: 7px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.04);
       display: flex;
       align-items: flex-start;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .files-detail-box li:last-child {
@@ -562,6 +612,7 @@
     .files-detail-box .file-desc {
       color: var(--text-muted);
       font-size: 12.5px;
+      flex: 1;
     }
 
     .tip-box {
@@ -609,9 +660,32 @@
       border-left: 3px solid var(--danger);
     }
 
+    .disclaimer-card {
+      background: rgba(239, 68, 68, 0.06);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 14px;
+      padding: 26px;
+    }
+
+    .disclaimer-card ul {
+      padding-right: 20px;
+      color: var(--text-main);
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    html[dir="ltr"] .disclaimer-card ul {
+      padding-right: 0;
+      padding-left: 20px;
+    }
+
+    .disclaimer-card li {
+      margin-bottom: 10px;
+    }
+
     .transparency-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 16px;
       margin-bottom: 20px;
     }
@@ -649,20 +723,17 @@
 </head>
 <body>
 
-  <!-- Header -->
   <header>
     <div class="container nav-content">
       <a href="#" class="logo-area">
         <div class="logo-badge">ن</div>
         <div class="logo-text">
-          <span class="logo-title">نقاوة | Naqawa</span>
+          <span class="logo-title" data-i18n="logo_text">نقاوة | Naqawa</span>
         </div>
       </a>
       <div class="header-actions">
-        <button id="langToggleBtn" class="lang-btn" onclick="toggleLanguage()">
-          🌐 English
-        </button>
-        <a href="https://github.com/saborbz/naqawa" target="_blank" class="github-link">
+        <button id="langToggleBtn" class="lang-btn" onclick="toggleLanguage()">🌐 English</button>
+        <a href="https://github.com/saborbz/naqawa" target="_blank" rel="noopener" class="github-link">
           <span data-i18n="github_btn">⭐ المستودع على GitHub</span>
         </a>
       </div>
@@ -670,49 +741,43 @@
   </header>
 
   <div class="container">
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section class="hero">
-      <div class="hero-badge" data-i18n="hero_badge">مشروع مفتوح المصدر ومجاني 100% 🚀</div>
-      <h1 data-i18n="hero_title">فصل الموسيقى من يوتيوب<br><span>بالذكاء الاصطناعي مع مزامنة الصوت و الصورة</span></h1>
-      <p data-i18n="hero_desc">أداة مفتوحة المصدر لفصل الآلات الموسيقية عن الصوت البشري في مقاطع اليوتيوب بجودة جيدة وبدون أي تكاليف.</p>
+      <div class="hero-badge" data-i18n="hero_badge">مشروع مفتوح المصدر ومجاني 100% (MIT) 🚀</div>
+      <h1 data-i18n="hero_title">إزالة الموسيقى من مقاطع اليوتيوب و Shorts<br><span>بالذكاء الاصطناعي مع مزامنة فورية داخل المتصفح</span></h1>
+      <p data-i18n="hero_desc">أداة مفتوحة المصدر لإزالة صوت الآلات الموسيقية والاحتفاظ بالكلام البشري في مقاطع YouTube و Shorts عبر الذكاء الاصطناعي، بدون أي تكاليف. (سحابيا و محليا).</p>
 
       <div class="pyramid-container">
         <div class="pyramid-top">
-          <a href="#install" class="btn btn-main" data-i18n="btn_install_top">
-            ⬇️ تحميل وتثبيت الإضافة مجاناً (ZIP)
-          </a>
+          <a href="#install" class="btn btn-main" data-i18n="btn_install_top">⬇️ تحميل وتثبيت الإضافة مجاناً (ZIP)</a>
         </div>
-
         <div class="pyramid-bottom">
-          <a href="#cloud" class="btn btn-primary" data-i18n="btn_cloud_guide">
-            ☁️ شرح التشغيل السحابي
-          </a>
-          <a href="#local" class="btn btn-secondary" data-i18n="btn_local_guide">
-            💻 شرح التشغيل المحلي
-          </a>
+          <a href="#cloud" class="btn btn-primary" data-i18n="btn_cloud_guide">☁️ شرح التشغيل السحابي</a>
+          <a href="#local" class="btn btn-secondary" data-i18n="btn_local_guide">💻 شرح التشغيل المحلي</a>
         </div>
-
         <div class="pyramid-danger">
-          <a href="#transparency" class="btn btn-danger-link" data-i18n="btn_danger_guide">
-            🗑️ الشفافية، ماذا يحدث في جهازك؟ وطريقة الحذف الكامل
-          </a>
+          <a href="#disclaimer" class="btn btn-danger-link" data-i18n="btn_disclaimer_guide">⚖️ إخلاء المسؤولية، الشفافية، وطريقة الحذف الكامل</a>
         </div>
       </div>
     </section>
 
-    <!-- مميزات الإضافة -->
+    <!-- Features -->
     <div class="features">
       <div class="feature-card">
-        <h3 data-i18n="feat1_title">⚡ المزامنة</h3>
-        <p data-i18n="feat1_desc">نظام Drift Guard يطابق حركة الصوت و الصورة حتى عند التقديم وتغيير السرعات.</p>
+        <h3 data-i18n="feat1_title">⚡ مزامنة ذكية + دعم Shorts والإعلانات</h3>
+        <p data-i18n="feat1_desc">نظام Drift Guard يطابق الصوت والصورة بدقة، يتوقف مؤقتاً عند التحميل أو الإعلانات، ويعمل مع مقاطع Watch و Shorts.</p>
       </div>
       <div class="feature-card">
-        <h3 data-i18n="feat2_title">🧠 Demucs v4 AI</h3>
-        <p data-i18n="feat2_desc">يعتمد على خوارزميات الذكاء الاصطناعي لفصل الترددات.</p>
+        <h3 data-i18n="feat2_title">🧠 فصل صوتي بالذكاء الاصطناعي</h3>
+        <p data-i18n="feat2_desc">يعتمد على Demucs v4 لفصل الكلام البشري عن الموسيقى. جودة الفصل تعتمد على طبيعة كل مقطع.</p>
       </div>
       <div class="feature-card">
-        <h3 data-i18n="feat3_title">🔒 خصوصية وسرعة مطلقة</h3>
-        <p data-i18n="feat3_desc">خيارات متعددة: تشغيل سحابي مجاني على كروت Tesla T4 أو تشغيل محلي دون إرسال بيانات.</p>
+        <h3 data-i18n="feat3_title">🔐 خصوصية وكاش مؤقت مشفّر</h3>
+        <p data-i18n="feat3_desc">ملفات التخزين المؤقت مشفّرة وتُحذف تلقائياً بعد انتهاء صلاحيتها، مع حماية خادم السحابة برمز وصول خاص.</p>
+      </div>
+      <div class="feature-card">
+        <h3 data-i18n="feat4_title">🛡️ صلاحيات محدودة وآمنة</h3>
+        <p data-i18n="feat4_desc">بدون صلاحية &lt;all_urls&gt;؛ تقتصر الصلاحيات على YouTube والخادم المحلي أو السحابي الذي تختاره فقط.</p>
       </div>
     </div>
 
@@ -726,10 +791,8 @@
       <div class="step-card">
         <ol class="instructions-list">
           <li>
-            <strong data-i18n="install_step1_title">الخطوة 1: التحميل وفك الضغط:</strong>
-            <br>
-            <span data-i18n="install_step1_desc">حمّل ملف الإضافة المضغوط من الزر أدناه وفك الضغط عنه في مجلد مستقل (تأكد أن المجلد يحتوي مباشرة على ملفات الإضافة الأساسية):</span>
-            <br>
+            <strong data-i18n="install_step1_title">الخطوة 1: التحميل وفك الضغط:</strong><br>
+            <span data-i18n="install_step1_desc">حمّل ملف الإضافة المضغوط من الزر أدناه وفك الضغط عنه في مجلد مستقل (تأكد أن المجلد يحتوي مباشرة على ملفات الإضافة الأساسية):</span><br>
             <a href="https://github.com/saborbz/naqawa/raw/main/naqawa.zip" class="btn btn-download" style="margin: 12px 0; display: inline-flex;">
               <span data-i18n="install_download_zip_btn">📦 تحميل ملف naqawa.zip</span>
             </a>
@@ -739,19 +802,19 @@
               <ul>
                 <li>
                   <span class="file-tag">manifest.json</span>
-                  <span class="file-desc" data-i18n="file_desc_manifest">ملف التعريف والهوية الأساسي الذي يبحث عنه المتصفح لقراءة إعدادات وصلاحيات الإضافة.</span>
+                  <span class="file-desc" data-i18n="file_desc_manifest">ملف التعريف والصلاحيات المحدودة الذي يقرؤه المتصفح لتشغيل الإضافة بأمان.</span>
                 </li>
                 <li>
                   <span class="file-tag">popup.html</span>
-                  <span class="file-desc" data-i18n="file_desc_pop_html">واجهة القائمة المنبثقة التي تفتح عند النقر على أيقونة الإضافة لاختيار (المحلي / السحابي).</span>
+                  <span class="file-desc" data-i18n="file_desc_pop_html">واجهة القائمة المنبثقة لاختيار (محلي / سحابي)، وإدخال رمز الوصول السحابي، ومتابعة التقدم أو الإيقاف.</span>
                 </li>
                 <li>
                   <span class="file-tag">popup.js</span>
-                  <span class="file-desc" data-i18n="file_desc_pop_js">الكود البرمجي للقائمة لحفظ رابط السيرفر وإرسال أمر بدء العزل إلى مشغل الفيديو.</span>
+                  <span class="file-desc" data-i18n="file_desc_pop_js">إدارة الوضعين وحفظ الإعدادات وطلب صلاحية الخادم المخصص عند الحاجة ومزامنة حالة المعالجة.</span>
                 </li>
                 <li>
                   <span class="file-tag">content.js</span>
-                  <span class="file-desc" data-i18n="file_desc_content_js">المحرك التنفيذي داخل يوتيوب؛ يقوم بكتم صوت الفيديو الأصلي وتشغيل الصوت النقي ومزامنته فورياً مع الصورة (Drift Guard).</span>
+                  <span class="file-desc" data-i18n="file_desc_content_js">المحرك التنفيذي داخل يوتيوب: كتم الصوت الأصلي، تشغيل الصوت المنقّى ومزامنته مع الصورة، والتعامل مع الإعلانات والتحميل المؤقت.</span>
                 </li>
                 <li>
                   <span class="file-tag">naqawa.png</span>
@@ -760,16 +823,12 @@
               </ul>
             </div>
           </li>
-
           <li>
-            <strong data-i18n="install_step2_title">الخطوة 2: الدخول لصفحة الإضافات:</strong>
-            <br>
+            <strong data-i18n="install_step2_title">الخطوة 2: الدخول لصفحة الإضافات:</strong><br>
             <span data-i18n="install_step2_desc">افتح متصفحك واكتب في شريط العناوين: <code>chrome://extensions</code> (أو <code>edge://extensions</code> في متصفح Microsoft Edge).</span>
           </li>
-
           <li>
-            <strong data-i18n="install_step3_title">الخطوة 3: التفعيل وتحميل المجلد:</strong>
-            <br>
+            <strong data-i18n="install_step3_title">الخطوة 3: التفعيل وتحميل المجلد:</strong><br>
             <span data-i18n="install_step3_desc">فعّل <strong>وضع المطور (Developer mode)</strong> في الزاوية العلوية، ثم اضغط على زر <strong>تحميل حزمة غير مضغوطة (Load unpacked)</strong>، واختر <strong>المجلد المستقل الذي يحتوي على ملف <code>manifest.json</code> مباشرة</strong>.</span>
           </li>
         </ol>
@@ -784,213 +843,96 @@
     <section id="cloud">
       <div class="section-header">
         <h2 data-i18n="cloud_sec_title">شرح التشغيل السحابي (Google Colab)</h2>
-        <p data-i18n="cloud_sec_desc">استخدم كرت شاشة سحابي مجاني (Tesla T4) بدون استهلاك موارد جهازك</p>
+        <p data-i18n="cloud_sec_desc">استخدم كرت شاشة سحابي مجاني (Tesla T4) دون استهلاك موارد جهازك ومع حماية برمز وصول خاص</p>
       </div>
 
       <div class="step-card">
         <ol class="instructions-list">
-          <li data-i18n="cloud_step1">افتح موقع <a href="https://colab.research.google.com" target="_blank" style="color: var(--primary-light);">Google Colab</a> وسجّل الدخول بحسابك.</li>
+          <li data-i18n="cloud_step1">افتح موقع <a href="https://colab.research.google.com" target="_blank" rel="noopener" style="color: var(--primary-light);">Google Colab</a> وسجّل الدخول بحسابك (أو افتح ملف <code>Naqawa_Cloud.ipynb</code> من مستودع GitHub).</li>
           <li data-i18n="cloud_step2">اضغط على <strong>New notebook</strong> (دفتر ملاحظات جديد).</li>
-          <li data-i18n="cloud_step3">من القائمة العلوية اضغط على <strong>Edit</strong> ثم اختر <strong>Notebook settings</strong>.</li>
+          <li data-i18n="cloud_step3">من القائمة العلوية اضغط على <strong>Runtime</strong> ثم اختر <strong>Change runtime type</strong>.</li>
           <li data-i18n="cloud_step4">من خانة <em>Hardware accelerator</em>، اختر <strong>T4 GPU</strong> ثم اضغط <strong>Save</strong>.</li>
           <li data-i18n="cloud_step5">الصق كود السيرفر أدناه في الخلية واضغط على زر التشغيل <strong>Run ▶️</strong>:</li>
         </ol>
 
         <div class="code-container">
           <div class="code-header">
-            <span>Colab Script (المحدث والمقاوم للبوتات وانقطاع المهلة)</span>
+            <span data-i18n="colab_code_label">كود تشغيل السحابة (Google Colab)</span>
             <button class="copy-btn" onclick="copyCode('colab-code', this)">
               <span class="copy-text">نسخ الكود 📋</span>
             </button>
           </div>
-          <pre id="colab-code"># 1. إغلاق أي جلسات سابقة وتحرير المنافذ
-!fuser -k 8000/tcp 2>/dev/null
-!pkill -f cloudflared 2>/dev/null
+          <pre id="colab-code"># 1. إغلاق أي جلسات سابقة وتحرير المنفذ 8000
+!fuser -k 8000/tcp 2&gt;/dev/null || true
+!pkill -f cloudflared 2&gt;/dev/null || true
 
-# 2. تثبيت الحزم المطلوبة وتنزيل نفق Cloudflare
+# 2. تثبيت الحزم المطلوبة وأداة نفق Cloudflare
 !wget -q -nc -O /usr/local/bin/cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
 !chmod +x /usr/local/bin/cloudflared
-!pip install -q -U --no-cache-dir --pre "yt-dlp[default]"
-!pip install -q -U --no-cache-dir demucs soundfile scipy fastapi uvicorn requests
+!apt-get -qq update &amp;&amp; apt-get -qq install -y ffmpeg
+!pip install -q -U --no-cache-dir --pre "yt-dlp[default,curl-cffi,deno]"
+!pip install -q -U --no-cache-dir demucs cryptography soundfile scipy fastapi "uvicorn[standard]" requests
 
-import os, glob, shutil, subprocess, threading, time, re, gc
-import torch
-from fastapi import FastAPI, HTTPException, BackgroundTasks
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
-import uvicorn, yt_dlp
+# 3. تنزيل أحدث نسخة من الخادم من المستودع الرسمي
+!wget -q -O /content/local_server.py https://raw.githubusercontent.com/saborbz/naqawa/main/local_server.py
 
-app = FastAPI(title="Naqawa Cloud Engine")
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+# 4. إعداد رمز وصول عشوائي ومفتاح جلسة مؤقت في الذاكرة وتشغيل السيرفر
+import os, sys, secrets, threading, subprocess, re, time
 
-CACHE_DIR = "/content/audio_cache"
-os.makedirs(CACHE_DIR, exist_ok=True)
-COOKIE_FILE = "/content/cookies.txt"
-task_status = {}
+os.environ["NAQAWA_HOST"] = "0.0.0.0"
+os.environ["NAQAWA_PORT"] = "8000"
+os.environ["NAQAWA_REQUIRE_TOKEN"] = "1"
+os.environ["NAQAWA_API_TOKEN"] = secrets.token_urlsafe(32)
+os.environ["NAQAWA_CACHE_KEY"] = secrets.token_hex(32)
+os.environ["NAQAWA_CACHE_DIR"] = "/content/naqawa_audio_cache"
 
-def extract_video_id(url: str):
-    patterns = [
-        r'(?:v=|\/)([0-9A-Za-z_-]{11})(?:[&?]|$)',
-        r'youtu\.be\/([0-9A-Za-z_-]{11})',
-        r'embed\/([0-9A-Za-z_-]{11})',
-        r'shorts\/([0-9A-Za-z_-]{11})'
-    ]
-    for p in patterns:
-        m = re.search(p, url)
-        if m:
-            return m.group(1)
-    return None
+if "/content" not in sys.path:
+    sys.path.insert(0, "/content")
 
-def download_audio_safe(video_id: str, raw_template: str, work_dir: str):
-    client_profiles = [
-        ['tv_downgraded', 'tv'],
-        ['web_embedded'],
-        ['android_vr', 'mweb'],
-        ['ios', 'android']
-    ]
-    last_err = ""
-    for client in client_profiles:
-        try:
-            download_opts = {
-                'format': 'bestaudio/best',
-                'outtmpl': raw_template,
-                'quiet': True,
-                'no_warnings': True,
-                'source_address': '0.0.0.0',
-                'extractor_args': {
-                    'youtube': {
-                        'player_client': client,
-                        'player_skip': ['webpage', 'configs']
-                    }
-                }
-            }
-            if os.path.exists(COOKIE_FILE):
-                download_opts['cookiefile'] = COOKIE_FILE
+import importlib
+import local_server
+importlib.reload(local_server)
+import uvicorn
 
-            with yt_dlp.YoutubeDL(download_opts) as ydl:
-                ydl.download([f"https://www.youtube.com/watch?v={video_id}"])
-
-            downloaded = glob.glob(os.path.join(work_dir, "raw_audio.*"))
-            if downloaded:
-                return downloaded[0]
-        except Exception as e:
-            last_err = str(e)
-            continue
-    raise Exception(f"تعذر سحب الصوت: {last_err}")
-
-def background_processor(video_id: str, url: str):
-    cached_file = os.path.join(CACHE_DIR, f"{video_id}.mp3")
-    work_dir = f"/content/work_{video_id}"
-    os.makedirs(work_dir, exist_ok=True)
-    raw_template = os.path.join(work_dir, "raw_audio.%(ext)s")
-
-    try:
-        task_status[video_id] = {"status": "processing", "stage": "⬇️ سحب الصوت بدون قيود..."}
-        raw_file = download_audio_safe(video_id, raw_template, work_dir)
-
-        task_status[video_id] = {"status": "processing", "stage": "🎛️ تجهيز ملف الترددات (WAV)..."}
-        input_wav = os.path.join(work_dir, "input.wav")
-        subprocess.run(["ffmpeg", "-y", "-i", raw_file, "-vn", "-ar", "44100", "-ac", "2", input_wav], check=True)
-
-        task_status[video_id] = {"status": "processing", "stage": "🧠 فصل الموسيقى بذكاء Demucs v4..."}
-        cmd = [
-            "demucs", "--two-stems", "vocals",
-            "-d", "cuda" if torch.cuda.is_available() else "cpu",
-            "-n", "htdemucs",
-            "--segment", "7",
-            "-o", work_dir,
-            input_wav
-        ]
-        res = subprocess.run(cmd, capture_output=True, text=True)
-        if res.returncode != 0:
-            raise Exception(f"خطأ Demucs: {res.stderr[:200]}")
-
-        vocals_list = glob.glob(os.path.join(work_dir, "**", "vocals.wav"), recursive=True)
-        if not vocals_list:
-            raise Exception("تعذر العثور على المسار الصوتي المستخرج")
-        vocals_path = vocals_list[0]
-
-        task_status[video_id] = {"status": "processing", "stage": "💾 تصدير وحفظ المسار النقي..."}
-        subprocess.run(["ffmpeg", "-y", "-i", vocals_path, "-b:a", "192k", cached_file], check=True)
-
-        task_status[video_id] = {"status": "ready"}
-    except Exception as e:
-        task_status[video_id] = {"status": "error", "detail": str(e)}
-    finally:
-        shutil.rmtree(work_dir, ignore_errors=True)
-        if torch.cuda.is_available():
-            torch.cuda.empty_cache()
-        gc.collect()
-
-@app.get("/")
-def health():
-    return {"status": "online", "device": "CUDA" if torch.cuda.is_available() else "CPU"}
-
-@app.get("/process")
-@app.post("/process")
-def process_endpoint(url: str, background_tasks: BackgroundTasks):
-    video_id = extract_video_id(url)
-    if not video_id:
-        return JSONResponse(status_code=400, content={"detail": "رابط الفيديو غير صالح"})
-
-    cached_file = os.path.join(CACHE_DIR, f"{video_id}.mp3")
-    if os.path.exists(cached_file):
-        return {"status": "ready", "video_id": video_id}
-
-    if video_id in task_status and task_status[video_id]["status"] == "processing":
-        return {"status": "processing", "video_id": video_id}
-
-    task_status[video_id] = {"status": "processing", "stage": "بدء الجدولة السحابية..."}
-    background_tasks.add_task(background_processor, video_id, url)
-    return {"status": "processing", "video_id": video_id}
-
-@app.get("/status/{video_id}")
-def status_endpoint(video_id: str):
-    cached_file = os.path.join(CACHE_DIR, f"{video_id}.mp3")
-    if os.path.exists(cached_file):
-        return {"status": "ready", "video_id": video_id}
-
-    if video_id in task_status:
-        return task_status[video_id]
-
-    return JSONResponse(status_code=404, content={"status": "error", "detail": "المهمة غير مسجلة"})
-
-@app.get("/audio/{video_id}")
-def stream_audio(video_id: str):
-    file_path = os.path.join(CACHE_DIR, f"{video_id}.mp3")
-    if os.path.exists(file_path):
-        return FileResponse(file_path, media_type="audio/mpeg")
-    raise HTTPException(status_code=404)
-
-threading.Thread(target=lambda: uvicorn.run(app, host="127.0.0.1", port=8000, log_level="warning"), daemon=True).start()
+threading.Thread(
+    target=lambda: uvicorn.run(local_server.app, host="0.0.0.0", port=8000, log_level="warning"),
+    daemon=True,
+).start()
 time.sleep(2)
 
-tunnel = subprocess.Popen(["cloudflared", "tunnel", "--url", "http://127.0.0.1:8000"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+# 5. إنشاء نفق Cloudflare HTTPS
+tunnel = subprocess.Popen(
+    ["cloudflared", "tunnel", "--url", "http://127.0.0.1:8000"],
+    stdout=subprocess.PIPE,
+    stderr=subprocess.STDOUT,
+    text=True,
+)
 
 public_url = None
-for line in tunnel.stdout:
-    m = re.search(r'https://[a-zA-Z0-9-]+\.trycloudflare\.com', line)
-    if m:
-        public_url = m.group(0)
+for _ in range(180):
+    line = tunnel.stdout.readline()
+    if not line:
+        break
+    match = re.search(r"https://[a-zA-Z0-9-]+\.trycloudflare\.com", line)
+    if match:
+        public_url = match.group(0)
         break
 
-print("\n" + "="*60)
-print(f"🔥 انسخ هذا الرابط وضعه في الإضافة:\n{public_url}")
-print("="*60 + "\n")</pre>
+print("\n" + "=" * 64)
+print(f"🖥️ الجهاز المستخدم: {local_server.DEVICE.upper()}")
+print(f"🔗 رابط خادم السحابة (HTTPS):\n{public_url or 'تعذر استخراج الرابط'}")
+print(f"\n🔑 رمز الوصول (Access Token):\n{os.environ['NAQAWA_API_TOKEN']}")
+print("=" * 64)
+print("⚠️ أبقِ هذه الصفحة مفتوحة أثناء المشاهدة، ولا تشارك الرابط أو الرمز مع أحد.")</pre>
         </div>
 
         <div class="tip-box" data-i18n="cloud_tip_box">
-          💡 <strong>ملاحظات هامة لتشغيل السحابي:</strong>
+          💡 <strong>ملاحظات هامة للتشغيل السحابي:</strong>
           <ul style="margin-right: 20px; margin-top: 6px;">
+            <li><strong>إدخال القيمتين في الإضافة:</strong> انسخ <strong>رابط HTTPS</strong> و<strong>رمز الوصول (Access Token)</strong> معاً وضعهما في تبويب «سحابي» داخل الإضافة. لا تشاركهما مع أي شخص.</li>
             <li><strong>إبقاء الصفحة مفتوحة:</strong> يجب إبقاء تبويب Google Colab مفتوحاً في متصفحك لكي يستمر السيرفر في العمل ومعالجة المقاطع.</li>
-            <li><strong>استخدام الرابط عدة مرات:</strong> يمكنك استخدام نفس الرابط لعدد لا نهائي من المقاطع طالما الصفحة مفتوحة دون الحاجة لإعادة تشغيل الخلية في كل مرة.</li>
-            <li><strong>حل المشاكل وإعادة التعيين:</strong> إذا لم يعمل الكود أو واجهت أي تعثر، اذهب إلى القائمة العلوية <span dir="ltr"><strong>Runtime ➡️ Disconnect and delete runtime</strong></span> (قطع الاتصال وحذف بيئة التشغيل) لتصفير الذاكرة، ثم أعد تشغيل الخلية من جديد لتوليد رابط جديد.</li>
+            <li><strong>تجدد الرمز والرابط:</strong> يتغير الرابط ورمز الوصول عند كل إعادة تشغيل لجلسة Colab.</li>
+            <li><strong>حل المشاكل وإعادة التعيين:</strong> إذا تعثّر الكود، اذهب إلى <span dir="ltr"><strong>Runtime ➡️ Disconnect and delete runtime</strong></span> لتصفير البيئة، ثم أعد تشغيل الخلية من جديد.</li>
           </ul>
         </div>
       </div>
@@ -1004,13 +946,6 @@ print("="*60 + "\n")</pre>
       </div>
 
       <div class="step-card">
-        <div style="text-align: center; margin-bottom: 25px; padding: 20px; background: rgba(0, 168, 107, 0.05); border-radius: 8px; border: 1px dashed var(--primary);">
-          <h3 style="font-size: 16px; margin-bottom: 10px; color: var(--gold);" data-i18n="local_step1_box_title">الخطوة 1: تحميل ملف السيرفر المحلي جاهزاً</h3>
-          <button class="btn btn-download" onclick="downloadServerFile()">
-            <span data-i18n="local_download_py_btn">⬇️ تحميل ملف local_server.py بنقرة واحدة</span>
-          </button>
-        </div>
-
         <div class="tab-group">
           <span class="tab-label" data-i18n="local_tab_os_label">حدد نظام التشغيل لديك:</span>
           <div class="tabs">
@@ -1027,19 +962,26 @@ print("="*60 + "\n")</pre>
           </div>
         </div>
 
+        <div class="tab-group">
+          <span class="tab-label" data-i18n="local_path_label">حدد مجلد التثبيت والتشغيل (يمكنك كتابة أي مسار تريده):</span>
+          <div class="path-presets" id="pathPresets"></div>
+          <input type="text" id="installPathInput" class="path-input" dir="ltr" spellcheck="false" autocomplete="off" oninput="onPathInput(this.value)">
+          <div class="path-hint" data-i18n="local_path_hint">تتحدث جميع أوامر التثبيت والتشغيل اليومي والحذف تلقائياً حسب المسار الذي تكتبه، وسيُحمَّل ملف <code>local_server.py</code> تلقائياً داخل هذا المجلد.</div>
+        </div>
+
         <div class="tip-box" id="winPrereqBox" style="display: none; margin-bottom: 20px;" data-i18n="win_prereq_box">
           💡 <strong>متطلبات أساسية لأجهزة Windows (لمرة واحدة فقط قبل البدء):</strong>
           <ul style="margin-right: 20px; margin-top: 6px;">
-            <li><strong>تثبيت بايثون:</strong> تأكد من تثبيت <strong>Python 3.13</strong> (أو إصدار أحدث) مجاناً من <a href="https://apps.microsoft.com/detail/9pnrbtzxmb4z" target="_blank" style="color: var(--gold);">Microsoft Store</a>.</li>
-            <li><strong>حزمة Visual C++ x64:</strong> حمّل وثبّت حزمة <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe" target="_blank" style="color: var(--primary-light);">vc_redist.x64.exe</a> لتشغيل مكتبات الذكاء الاصطناعي بنجاح بدون أخطاء DLL.</li>
+            <li><strong>تثبيت بايثون:</strong> تأكد من تثبيت <strong>Python 3.13</strong> (أو إصدار أحدث) مجاناً من <a href="https://apps.microsoft.com/detail/9pnrbtzxmb4z" target="_blank" rel="noopener" style="color: var(--gold);">Microsoft Store</a>.</li>
+            <li><strong>حزمة Visual C++ x64:</strong> حمّل وثبّت حزمة <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe" target="_blank" rel="noopener" style="color: var(--primary-light);">vc_redist.x64.exe</a> لتشغيل مكتبات الذكاء الاصطناعي بدون أخطاء DLL.</li>
           </ul>
         </div>
 
         <div style="margin-top: 25px;">
           <div class="step-title-badge">
-            <span>⚙️</span> <span id="setupBadgeTitle" data-i18n="local_step2_title">الخطوة 2: التثبيت الأولي (يتم تنفيذه لمرة واحدة فقط)</span>
+            <span>⚙️</span> <span data-i18n="local_step2_title">الخطوة 1: التثبيت الأولي (يتم تنفيذه لمرة واحدة فقط)</span>
           </div>
-          <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 10px;" data-i18n="local_step2_desc">افتح موجه الأوامر (CMD أو Terminal)، ونفّذ الأوامر التالية بالترتيب (سيتم إنشاء كل شيء وتشغيله داخل مجلد التنزيلات Downloads تلقائياً):</p>
+          <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 10px;" data-i18n="local_step2_desc">افتح موجه الأوامر (CMD أو Terminal)، ونفّذ الأوامر التالية بالترتيب (سيتم إنشاء المجلد وتنزيل <code>local_server.py</code> وتشغيله داخل المسار الذي حددته تلقائياً):</p>
 
           <div class="code-container">
             <div class="code-header">
@@ -1054,10 +996,10 @@ print("="*60 + "\n")</pre>
 
         <div style="margin-top: 30px;">
           <div class="step-title-badge" style="color: var(--primary-light);">
-            <span>🚀</span> <span id="dailyBadgeTitle" data-i18n="local_step3_title">الخطوة 3: طريقة الاستخدام اليومية (كلما أردت استخدام الإضافة)</span>
+            <span>🚀</span> <span data-i18n="local_step3_title">الخطوة 2: طريقة الاستخدام اليومية (كلما أردت استخدام الإضافة)</span>
           </div>
           <div class="success-box" data-i18n="local_daily_box">
-            ✅ <strong>لن تحتاج لتثبيت أي شيء مجدداً!</strong> في كل مرة تفتح فيها حاسوبك وتريد فصل الموسيقى، اكتب هذا الأمر البسيط فقط لتشغيل السيرفر:
+            ✅ <strong>لن تحتاج لتثبيت أي شيء مجدداً!</strong> في كل مرة تفتح فيها حاسوبك وتريد إزالة الموسيقى، اكتب هذا الأمر البسيط فقط لتشغيل السيرفر:
           </div>
 
           <div class="code-container">
@@ -1071,37 +1013,66 @@ print("="*60 + "\n")</pre>
           </div>
         </div>
 
+        <div style="text-align: center; margin-top: 22px; padding: 16px; background: rgba(0, 168, 107, 0.05); border-radius: 8px; border: 1px dashed var(--primary);">
+          <p style="font-size: 13px; margin-bottom: 10px; color: var(--gold); font-weight: 700;" data-i18n="local_step1_box_title">خيار إضافي: تحميل ملف السيرفر يدوياً (يُحمَّل تلقائياً في الخطوة 1)</p>
+          <button class="btn btn-download" onclick="downloadServerFile()">
+            <span data-i18n="local_download_py_btn">⬇️ تحميل ملف local_server.py بنقرة واحدة</span>
+          </button>
+          <p style="font-size: 12.5px; margin-top: 10px; color: var(--text-muted);" data-i18n="local_manual_place_note">⚠️ إذا حمّلت الملف يدوياً من هذا الزر، يجب وضعه داخل هذا المسار تحديداً:</p>
+          <code id="manualServerPath" style="display: inline-block; margin-top: 4px; padding: 4px 10px; background: var(--code-bg); border: 1px solid var(--card-border); border-radius: 5px; color: var(--primary-light); font-size: 12.5px;"></code>
+        </div>
+
         <div class="tip-box" data-i18n="local_cache_tip">
-          💡 <strong>أين تُحفظ المقاطع المعالجة؟</strong><br>
-          تُحفظ تلقائياً في مجلد <code>audio_cache</code> داخل مجلد التنزيلات بجانب ملف السيرفر. يمكنك تغيير المسار بتمرير الأمر: <code>--cache-dir "مسار_المجلد_الجديد"</code> عند تشغيل السيرفر.
+          💡 <strong>أين تُحفظ ملفات الكاش المؤقتة؟</strong><br>
+          تُحفظ مشفّرة داخل مجلد <code>audio_cache</code> بجانب ملف السيرفر مع ملف إخلاء المسؤولية <code>README_NOTICE.txt</code>، وتُحذف تلقائياً بعد 48 ساعة عند بدء التشغيل. يمكنك تغيير المسار عبر: <code>--cache-dir "المسار"</code>.
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Transparency & Uninstallation -->
+    <!-- Section 3: Disclaimer -->
+    <section id="disclaimer">
+      <div class="section-header">
+        <h2 data-i18n="disc_sec_title">إخلاء المسؤولية (Disclaimer)</h2>
+        <p data-i18n="disc_sec_desc">توضيح صريح حول الغرض الوحيد من مشروع نقاوة وحدود المسؤولية</p>
+      </div>
+
+      <div class="disclaimer-card">
+        <div class="step-title-badge" style="color: #f87171;">
+          <span>⚖️</span> <span data-i18n="disc_box_title">هذه الأداة ليست لتحميل الصوتيات من YouTube</span>
+        </div>
+        <ul data-i18n="disc_list">
+          <li><strong>ليست أداة تنزيل:</strong> لم يُصمَّم مشروع «نقاوة»، ولم يُنشأ، وليس مصرّحاً باستخدامه كأداة لتنزيل أو سحب أو أرشفة أو إعادة توزيع المقاطع الصوتية من YouTube للاستخدام خارج المتصفح.</li>
+          <li><strong>الغرض الحصري:</strong> المعالجة والمزامنة الصوتية <strong>المؤقتة والفورية داخل المتصفح</strong> أثناء المشاهدة المباشرة على منصة YouTube فقط، مع تشفير ملفات الكاش المؤقتة وحذفها التلقائي بعد 48 ساعة.</li>
+          <li><strong>حدود المسؤولية:</strong> يُقدَّم هذا البرنامج مفتوح المصدر تحت رخصة <strong>MIT</strong> كما هو (<code>AS IS</code>) دون أي ضمانات؛ ويخلي مطوّر المشروع مسؤوليته الكاملة عن أي استخدام يخالف شروط منصة YouTube أو حقوق الملكية الفكرية أو القوانين المعمول بها أو الضوابط الشرعية والأخلاقية.</li>
+          <li><strong>المسؤولية الفردية:</strong> أي محاولة للتلاعب بالملفات أو توظيف الأداة لتنزيل الصوتيات تقع بالكامل على مسؤولية المستخدم وحده.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 4: Transparency & Uninstallation -->
     <section id="transparency">
       <div class="section-header">
         <h2 data-i18n="trans_sec_title">الشفافية وطريقة الحذف الكامل</h2>
-        <p data-i18n="trans_sec_desc">ماذا يحدث في نظامك؟ وكيف تحذف الأداة كلياً بنقرة واحدة دون ترك أي أثر</p>
+        <p data-i18n="trans_sec_desc">ماذا يحدث في نظامك؟ وكيف تحذف الأداة كلياً دون ترك أي أثر</p>
       </div>
 
       <div class="step-card">
         <div class="step-title-badge" style="color: var(--primary-light);">
-          <span>🔍</span> <span data-i18n="trans_q1_title">1. ماذا يحدث في نظامك عند التثبيت؟ (Linux & Windows)</span>
+          <span>🔍</span> <span data-i18n="trans_q1_title">1. ماذا يحدث في نظامك عند التثبيت؟ (Linux &amp; Windows)</span>
         </div>
 
         <div class="transparency-grid">
           <div class="transparency-card">
-            <h4>📦 عزل تام (Zero Pollution)</h4>
-            <p data-i18n="trans_card1_desc">جميع مكتبات الذكاء الاصطناعي (PyTorch, Demucs) تُثبت <strong>داخل مجلد البيئة <code>naqawa_env</code> فقط</strong>، ولا يتم تعديل أو تنزيل أي شيء في بايثون النظام أو مسارات النظام العامة.</p>
+            <h4 data-i18n="trans_card1_title">📦 عزل تام (Zero Pollution)</h4>
+            <p data-i18n="trans_card1_desc">جميع المكتبات المطلوبة تُثبت <strong>داخل مجلد البيئة <code>naqawa_env</code> فقط</strong>، ولا يتم تعديل بايثون النظام أو مسارات النظام العامة.</p>
           </div>
           <div class="transparency-card">
-            <h4>🧹 لا مساس بالسجل أو الإعدادات</h4>
-            <p data-i18n="trans_card2_desc">على نظام <strong>Windows</strong> لا يتم تعديل الـ Registry أبداً، وعلى <strong>Linux</strong> لا يتم تعديل أي ملفات ضبط بالنظام (Config files). الأداة محمولة بالكامل (Portable).</p>
+            <h4 data-i18n="trans_card2_title">🧹 لا مساس بالسجل أو الإعدادات</h4>
+            <p data-i18n="trans_card2_desc">على <strong>Windows</strong> لا يتم تعديل الـ Registry، وعلى <strong>Linux</strong> لا يتم تعديل ملفات ضبط النظام. الأداة محمولة بالكامل.</p>
           </div>
           <div class="transparency-card">
-            <h4>🔒 خصوصية وأمان مطلق</h4>
-            <p data-i18n="trans_card3_desc">في الخيار المحلي، تُعالج المقاطع وتُحفظ داخل مجلد <code>audio_cache</code> على قرصك، ولا يخرج أي مسار صوتي أو رابط خارج شبكتك الخاصة.</p>
+            <h4 data-i18n="trans_card3_title">🔐 خصوصية محلية وكاش مشفّر</h4>
+            <p data-i18n="trans_card3_desc">في الخيار المحلي، تُعالج المقاطع على جهازك وتُحفظ مؤقتاً بشكل مشفّر داخل مجلد <code>audio_cache</code> دون إرسال بيانات لأي طرف خارجي.</p>
           </div>
         </div>
 
@@ -1115,8 +1086,8 @@ print("="*60 + "\n")</pre>
             <span data-i18n="uninst_step1_desc">اضغط بالزر الأيمن على أيقونة «نقاوة» في شريط أدوات المتصفح واختر <strong>«إزالة من Chrome...» (Remove from Chrome)</strong>.</span>
           </li>
           <li>
-            <strong data-i18n="uninst_step2_strong">الخطوة 2: إزالة السيرفر ومكتباته واستعادة المساحة:</strong>
-            <span data-i18n="uninst_step2_desc">لحذف كافة الملفات والمكتبات المعزولة ومجلدات الكاش، اختر نظامك ونفّذ أمر الحذف أدناه في الطرفية/CMD بمجلد المشروع:</span>
+            <strong data-i18n="uninst_step2_strong">الخطوة 2: إزالة السيرفر ومكتباته ومجلدات الكاش:</strong>
+            <span data-i18n="uninst_step2_desc">لحذف كافة الملفات والمكتبات المعزولة ومجلدات الكاش وملف الإعداد المحلي داخل المجلد الذي اخترته، اختر نظامك ونفّذ الأمر أدناه:</span>
           </li>
         </ol>
 
@@ -1145,13 +1116,13 @@ print("="*60 + "\n")</pre>
         <div class="tip-box" id="winUninstallNote" data-i18n="win_uninst_note" style="margin-bottom: 15px;">
           💡 <strong>بخصوص البرامج المساعدة الإضافية (Windows):</strong>
           <ul style="margin-right: 20px; margin-top: 6px;">
-            <li><strong>بايثون (Python 3.13+):</strong> إن قمت بتثبيته من <em>Microsoft Store</em>، يمكنك تركه في جهازك للاستفادة منه، أو إلغاء تثبيته بسهولة بالبحث عنه في قائمة ابدأ ⬅️ كليك يمين ⬅️ إلغاء التثبيت (Uninstall).</li>
-            <li><strong>حزمة Visual C++ (vc_redist x64):</strong> يُنصح بشدة بتركها على جهازك لأنها حزمة نظام أساسية ومفيدة للألعاب ومعظم برامج ويندوز، ولكن يمكنك حذفها من لوحة التحكم (Settings ⬅️ Apps ⬅️ Installed Apps) إن أردت ذلك.</li>
+            <li><strong>بايثون (Python 3.13+):</strong> إن قمت بتثبيته من <em>Microsoft Store</em>، يمكنك تركه أو إلغاء تثبيته بالبحث عنه في قائمة ابدأ ⬅️ كليك يمين ⬅️ إلغاء التثبيت (Uninstall).</li>
+            <li><strong>حزمة Visual C++ (vc_redist x64):</strong> يُنصح بتركها لأنها حزمة نظام أساسية للعديد من البرامج والألعاب، أو حذفها من الإعدادات (Settings ⬅️ Apps ⬅️ Installed Apps).</li>
           </ul>
         </div>
 
         <div class="danger-box" data-i18n="uninst_danger_box">
-          ⚠️ <strong>النتيجة بعد الحذف:</strong> يُحذف مجلد البيئة وكافة المقاطع المعالجة وملفات التخزين المؤقت وملف السيرفر نهائياً، ويعود حاسوبك نظيفاً تماماً بنسبة 100% كما كان قبل التثبيت.
+          ⚠️ <strong>النتيجة بعد الحذف:</strong> يُحذف مجلد البيئة وكافة ملفات الكاش المؤقتة والملف المرتبط بها (<code>.naqawa.key</code>) وملف السيرفر نهائياً، ويعود حاسوبك نظيفاً تماماً كما كان قبل التثبيت.
         </div>
       </div>
     </section>
@@ -1159,7 +1130,7 @@ print("="*60 + "\n")</pre>
 
   <footer>
     <div class="container">
-      <p data-i18n="footer_text">مشروع <strong>نقاوة (Naqawa)</strong> مفتوح المصدر بالكامل لخدمة الجميع 🎧</p>
+      <p data-i18n="footer_text">مشروع <strong>نقاوة (Naqawa)</strong> مفتوح المصدر تحت رخصة <strong>MIT</strong> · للمزامنة الفورية داخل المتصفح فقط 🎧</p>
     </div>
   </footer>
 
@@ -1169,159 +1140,183 @@ print("="*60 + "\n")</pre>
         page_title: "نقاوة | Naqawa - فصل الموسيقى بالذكاء الاصطناعي",
         logo_text: "نقاوة | Naqawa",
         github_btn: "⭐ المستودع على GitHub",
-        hero_badge: "مشروع مفتوح المصدر ومجاني 100% 🚀",
-        hero_title: "فصل الموسيقى عن مقاطع يوتيوب<br><span>بالذكاء الاصطناعي مع مزامنة الصوت و الصورة</span>",
-        hero_desc: "أداة مفتوحة المصدر لفصل الآلات الموسيقية عن الصوت البشري في مقاطع اليوتيوب بجودة جيدة و بدون أي تكاليف.",
+        hero_badge: "مشروع مفتوح المصدر ومجاني 100% (MIT) 🚀",
+        hero_title: "إزالة الموسيقى من مقاطع اليوتيوب و Shorts<br><span>بالذكاء الاصطناعي مع مزامنة فورية داخل المتصفح</span>",
+        hero_desc: "أداة مفتوحة المصدر لإزالة صوت الآلات الموسيقية والاحتفاظ بالكلام البشري في مقاطع YouTube و Shorts عبر الذكاء الاصطناعي، بدون أي تكاليف. (سحابيا و محليا).",
         btn_install_top: "⬇️ تحميل وتثبيت الإضافة مجاناً (ZIP)",
         btn_cloud_guide: "☁️ شرح التشغيل السحابي",
         btn_local_guide: "💻 شرح التشغيل المحلي",
-        btn_danger_guide: "🗑️ الشفافية، ماذا يحدث في جهازك؟ وطريقة الحذف الكامل",
-        feat1_title: "⚡ المزامنة",
-        feat1_desc: "نظام Drift Guard يطابق حركة الصوت و الصورة حتى عند التقديم وتغيير السرعات.",
-        feat2_title: "🧠 Demucs v4 AI",
-        feat2_desc: "يعتمد على خوارزميات الذكاء الاصطناعي لفصل الترددات.",
-        feat3_title: "🔒 خصوصية وسرعة مطلقة",
-        feat3_desc: "خيارات متعددة: تشغيل سحابي مجاني على كروت Tesla T4 أو تشغيل محلي دون إرسال بيانات.",
+        btn_disclaimer_guide: "⚖️ إخلاء المسؤولية، الشفافية، وطريقة الحذف الكامل",
+        feat1_title: "⚡ مزامنة ذكية + دعم Shorts والإعلانات",
+        feat1_desc: "نظام Drift Guard يطابق الصوت والصورة بدقة، يتوقف مؤقتاً عند التحميل أو الإعلانات، ويعمل مع مقاطع Watch و Shorts.",
+        feat2_title: "🧠 فصل صوتي بالذكاء الاصطناعي",
+        feat2_desc: "يعتمد على Demucs v4 لفصل الكلام البشري عن الموسيقى. جودة الفصل تعتمد على طبيعة كل مقطع.",
+        feat3_title: "🔐 خصوصية وكاش مؤقت مشفّر",
+        feat3_desc: "ملفات التخزين المؤقت مشفّرة وتُحذف تلقائياً بعد انتهاء صلاحيتها، مع حماية خادم السحابة برمز وصول خاص.",
+        feat4_title: "🛡️ صلاحيات محدودة وآمنة",
+        feat4_desc: "بدون صلاحية &lt;all_urls&gt;؛ تقتصر الصلاحيات على YouTube والخادم المحلي أو السحابي الذي تختاره فقط.",
         install_sec_title: "تثبيت الإضافة في المتصفح",
         install_sec_desc: "متوافق مع جميع متصفحات Chromium (Chrome / Edge / Brave)",
         install_step1_title: "الخطوة 1: التحميل وفك الضغط:",
         install_step1_desc: "حمّل ملف الإضافة المضغوط من الزر أدناه وفك الضغط عنه في مجلد مستقل (تأكد أن المجلد يحتوي مباشرة على ملفات الإضافة الأساسية):",
         install_download_zip_btn: "📦 تحميل ملف naqawa.zip",
         files_box_title: "📁 هيكل المجلد المستقل (محتويات الإضافة):",
-        file_desc_manifest: "ملف التعريف والهوية الأساسي الذي يبحث عنه المتصفح لقراءة إعدادات وصلاحيات الإضافة.",
-        file_desc_pop_html: "واجهة القائمة المنبثقة التي تفتح عند النقر على أيقونة الإضافة لاختيار (المحلي / السحابي).",
-        file_desc_pop_js: "الكود البرمجي للقائمة لحفظ رابط السيرفر وإرسال أمر بدء العزل إلى مشغل الفيديو.",
-        file_desc_content_js: "المحرك التنفيذي داخل يوتيوب؛ يقوم بكتم صوت الفيديو الأصلي وتشغيل الصوت النقي ومزامنته فورياً مع الصورة (Drift Guard).",
+        file_desc_manifest: "ملف التعريف والصلاحيات المحدودة الذي يقرؤه المتصفح لتشغيل الإضافة بأمان.",
+        file_desc_pop_html: "واجهة القائمة المنبثقة لاختيار (محلي / سحابي)، وإدخال رمز الوصول السحابي، ومتابعة التقدم أو الإيقاف.",
+        file_desc_pop_js: "إدارة الوضعين وحفظ الإعدادات وطلب صلاحية الخادم المخصص عند الحاجة ومزامنة حالة المعالجة.",
+        file_desc_content_js: "المحرك التنفيذي داخل يوتيوب: كتم الصوت الأصلي، تشغيل الصوت المنقّى ومزامنته مع الصورة، والتعامل مع الإعلانات والتحميل المؤقت.",
         file_desc_icon: "أيقونة وشعار الإضافة الذي يظهر في شريط أدوات المتصفح.",
         install_step2_title: "الخطوة 2: الدخول لصفحة الإضافات:",
-        install_step2_desc: "افتح متصفحك واكتب في شريط العناوين: <code>chrome://extensions</code> (أو <code>edge://extensions</code> في متصفح Edge).",
+        install_step2_desc: "افتح متصفحك واكتب في شريط العناوين: <code>chrome://extensions</code> (أو <code>edge://extensions</code> في متصفح Microsoft Edge).",
         install_step3_title: "الخطوة 3: التفعيل وتحميل المجلد:",
         install_step3_desc: "فعّل <strong>وضع المطور (Developer mode)</strong> في الزاوية العلوية، ثم اضغط على زر <strong>تحميل حزمة غير مضغوطة (Load unpacked)</strong>، واختر <strong>المجلد المستقل الذي يحتوي على ملف <code>manifest.json</code> مباشرة</strong>.",
         install_success_box: "🎉 <strong>مبروك!</strong> ستظهر أيقونة «نقاوة» في شريط أدوات متصفحك وأصبحت جاهزة للاستخدام دائماً.",
         cloud_sec_title: "شرح التشغيل السحابي (Google Colab)",
-        cloud_sec_desc: "استخدم كرت شاشة سحابي مجاني (Tesla T4) بدون استهلاك موارد جهازك",
-        cloud_step1: "افتح موقع <a href='https://colab.research.google.com' target='_blank' style='color: var(--primary-light);'>Google Colab</a> وسجّل الدخول بحسابك.",
+        cloud_sec_desc: "استخدم كرت شاشة سحابي مجاني (Tesla T4) دون استهلاك موارد جهازك ومع حماية برمز وصول خاص",
+        cloud_step1: "افتح موقع <a href='https://colab.research.google.com' target='_blank' rel='noopener' style='color: var(--primary-light);'>Google Colab</a> وسجّل الدخول بحسابك (أو افتح ملف <code>Naqawa_Cloud.ipynb</code> من مستودع GitHub).",
         cloud_step2: "اضغط على <strong>New notebook</strong> (دفتر ملاحظات جديد).",
-        cloud_step3: "من القائمة العلوية اضغط على <strong>Edit</strong> ثم اختر <strong>Notebook settings</strong>.",
+        cloud_step3: "من القائمة العلوية اضغط على <strong>Runtime</strong> ثم اختر <strong>Change runtime type</strong>.",
         cloud_step4: "من خانة <em>Hardware accelerator</em>، اختر <strong>T4 GPU</strong> ثم اضغط <strong>Save</strong>.",
         cloud_step5: "الصق كود السيرفر أدناه في الخلية واضغط على زر التشغيل <strong>Run ▶️</strong>:",
-        cloud_tip_box: "💡 <strong>ملاحظات هامة لتشغيل السحابي:</strong><ul style='margin-right: 20px; margin-top: 6px;'><li><strong>إبقاء الصفحة مفتوحة:</strong> يجب إبقاء تبويب Google Colab مفتوحاً في متصفحك لكي يستمر السيرفر في العمل ومعالجة المقاطع.</li><li><strong>استخدام الرابط عدة مرات:</strong> يمكنك استخدام نفس الرابط لعدد لا نهائي من المقاطع طالما الصفحة مفتوحة دون الحاجة لإعادة تشغيل الخلية في كل مرة.</li><li><strong>حل المشاكل وإعادة التعيين:</strong> إذا لم يعمل الكود أو واجهت أي تعثر، اذهب إلى القائمة العلوية <span dir='ltr'><strong>Runtime ➡️ Disconnect and delete runtime</strong></span> (قطع الاتصال وحذف بيئة التشغيل) لتصفير الذاكرة، ثم أعد تشغيل الخلية من جديد لتوليد رابط جديد.</li></ul>",
+        colab_code_label: "كود تشغيل السحابة (Google Colab)",
+        cloud_tip_box: "💡 <strong>ملاحظات هامة للتشغيل السحابي:</strong><ul style='margin-right: 20px; margin-top: 6px;'><li><strong>إدخال القيمتين في الإضافة:</strong> انسخ <strong>رابط HTTPS</strong> و<strong>رمز الوصول (Access Token)</strong> معاً وضعهما في تبويب «سحابي» داخل الإضافة. لا تشاركهما مع أي شخص.</li><li><strong>إبقاء الصفحة مفتوحة:</strong> يجب إبقاء تبويب Google Colab مفتوحاً في متصفحك لكي يستمر السيرفر في العمل ومعالجة المقاطع.</li><li><strong>تجدد الرمز والرابط:</strong> يتغير الرابط ورمز الوصول عند كل إعادة تشغيل لجلسة Colab.</li><li><strong>حل المشاكل وإعادة التعيين:</strong> إذا تعثّر الكود، اذهب إلى <span dir='ltr'><strong>Runtime ➡️ Disconnect and delete runtime</strong></span> لتصفير البيئة، ثم أعد تشغيل الخلية من جديد.</li></ul>",
         local_sec_title: "شرح التشغيل المحلي (على حاسوبك)",
         local_sec_desc: "شغّل المعالجة محلياً عبر معالجك (CPU) أو كرت الشاشة (NVIDIA GPU)",
-        local_step1_box_title: "الخطوة 1: تحميل ملف السيرفر المحلي جاهزاً",
+        local_step1_box_title: "خيار إضافي: تحميل ملف السيرفر يدوياً (يُحمَّل تلقائياً في الخطوة 1)",
         local_download_py_btn: "⬇️ تحميل ملف local_server.py بنقرة واحدة",
+        local_manual_place_note: "⚠️ إذا حمّلت الملف يدوياً من هذا الزر، يجب وضعه داخل هذا المسار تحديداً:",
         local_tab_os_label: "حدد نظام التشغيل لديك:",
         local_tab_hw_label: "حدد جهاز المعالجة في حاسوبك:",
         local_tab_hw_cpu: "💻 المعالج (CPU) - مضمون لجميع الحواسيب",
         local_tab_hw_gpu: "⚡ كرت شاشة NVIDIA (CUDA GPU)",
-        win_prereq_box: "💡 <strong>متطلبات أساسية لأجهزة Windows (لمرة واحدة فقط قبل البدء):</strong><ul style='margin-right: 20px; margin-top: 6px;'><li><strong>تثبيت بايثون:</strong> تأكد من تثبيت <strong>Python 3.13</strong> (أو إصدار أحدث) مجاناً من <a href='https://apps.microsoft.com/detail/9pnrbtzxmb4z' target='_blank' style='color: var(--gold);'>Microsoft Store</a>.</li><li><strong>حزمة Visual C++ x64:</strong> حمّل وثبّت حزمة <a href='https://aka.ms/vs/17/release/vc_redist.x64.exe' target='_blank' style='color: var(--primary-light);'>vc_redist.x64.exe</a> لتشغيل مكتبات الذكاء الاصطناعي بنجاح بدون أخطاء DLL.</li></ul>",
-        local_step2_title: "الخطوة 2: التثبيت الأولي (يتم تنفيذه لمرة واحدة فقط)",
-        local_step2_desc: "افتح موجه الأوامر (CMD أو Terminal)، ونفّذ الأوامر التالية بالترتيب (سيتم إنشاء كل شيء وتشغيله داخل مجلد التنزيلات Downloads تلقائياً):",
-        local_step3_title: "الخطوة 3: طريقة الاستخدام اليومية (كلما أردت استخدام الإضافة)",
-        local_daily_box: "✅ <strong>لن تحتاج لتثبيت أي شيء مجدداً!</strong> في كل مرة تفتح فيها حاسوبك وتريد فصل الموسيقى، اكتب هذا الأمر البسيط فقط لتشغيل السيرفر:",
-        local_cache_tip: "💡 <strong>أين تُحفظ المقاطع المعالجة؟</strong><br>تُحفظ تلقائياً في مجلد <code>audio_cache</code> داخل مجلد التنزيلات بجانب ملف السيرفر. يمكنك تغيير المسار بتمرير الأمر: <code>--cache-dir \"مسار_المجلد_الجديد\"</code> عند تشغيل السيرفر.",
+        local_path_label: "حدد مجلد التثبيت والتشغيل (يمكنك كتابة أي مسار تريده):",
+        local_path_hint: "تتحدث جميع أوامر التثبيت والتشغيل اليومي والحذف تلقائياً حسب المسار الذي تكتبه، وسيُحمَّل ملف <code>local_server.py</code> تلقائياً داخل هذا المجلد.",
+        local_path_placeholder_linux: "مثال: ~/Naqawa أو /opt/naqawa",
+        local_path_placeholder_windows: "مثال: %USERPROFILE%\\Naqawa أو D:\\Naqawa",
+        win_prereq_box: "💡 <strong>متطلبات أساسية لأجهزة Windows (لمرة واحدة فقط قبل البدء):</strong><ul style='margin-right: 20px; margin-top: 6px;'><li><strong>تثبيت بايثون:</strong> تأكد من تثبيت <strong>Python 3.13</strong> (أو إصدار أحدث) مجاناً من <a href='https://apps.microsoft.com/detail/9pnrbtzxmb4z' target='_blank' rel='noopener' style='color: var(--gold);'>Microsoft Store</a>.</li><li><strong>حزمة Visual C++ x64:</strong> حمّل وثبّت حزمة <a href='https://aka.ms/vs/17/release/vc_redist.x64.exe' target='_blank' rel='noopener' style='color: var(--primary-light);'>vc_redist.x64.exe</a> لتشغيل مكتبات الذكاء الاصطناعي بدون أخطاء DLL.</li></ul>",
+        local_step2_title: "الخطوة 1: التثبيت الأولي (يتم تنفيذه لمرة واحدة فقط)",
+        local_step2_desc: "افتح موجه الأوامر (CMD أو Terminal)، ونفّذ الأوامر التالية بالترتيب (سيتم إنشاء المجلد وتنزيل <code>local_server.py</code> وتشغيله داخل المسار الذي حددته تلقائياً):",
+        local_step3_title: "الخطوة 2: طريقة الاستخدام اليومية (كلما أردت استخدام الإضافة)",
+        local_daily_box: "✅ <strong>لن تحتاج لتثبيت أي شيء مجدداً!</strong> في كل مرة تفتح فيها حاسوبك وتريد إزالة الموسيقى، اكتب هذا الأمر البسيط فقط لتشغيل السيرفر:",
+        local_cache_tip: "💡 <strong>أين تُحفظ ملفات الكاش المؤقتة؟</strong><br>تُحفظ مشفّرة داخل مجلد <code>audio_cache</code> بجانب ملف السيرفر مع ملف إخلاء المسؤولية <code>README_NOTICE.txt</code>، وتُحذف تلقائياً بعد 48 ساعة عند بدء التشغيل. يمكنك تغيير المسار عبر: <code>--cache-dir \"المسار\"</code>.",
+        disc_sec_title: "إخلاء المسؤولية (Disclaimer)",
+        disc_sec_desc: "توضيح صريح حول الغرض الوحيد من مشروع نقاوة وحدود المسؤولية",
+        disc_box_title: "هذه الأداة ليست لتحميل الصوتيات من YouTube",
+        disc_list: "<li><strong>ليست أداة تنزيل:</strong> لم يُصمَّم مشروع «نقاوة»، ولم يُنشأ، وليس مصرّحاً باستخدامه كأداة لتنزيل أو سحب أو أرشفة أو إعادة توزيع المقاطع الصوتية من YouTube للاستخدام خارج المتصفح.</li><li><strong>الغرض الحصري:</strong> المعالجة والمزامنة الصوتية <strong>المؤقتة والفورية داخل المتصفح</strong> أثناء المشاهدة المباشرة على منصة YouTube فقط، مع تشفير ملفات الكاش المؤقتة وحذفها التلقائي بعد 48 ساعة.</li><li><strong>حدود المسؤولية:</strong> يُقدَّم هذا البرنامج مفتوح المصدر تحت رخصة <strong>MIT</strong> كما هو (<code>AS IS</code>) دون أي ضمانات؛ ويخلي مطوّر المشروع مسؤوليته الكاملة عن أي استخدام يخالف شروط منصة YouTube أو حقوق الملكية الفكرية أو القوانين المعمول بها أو الضوابط الشرعية والأخلاقية.</li><li><strong>المسؤولية الفردية:</strong> أي محاولة للتلاعب بالملفات أو توظيف الأداة لتنزيل الصوتيات تقع بالكامل على مسؤولية المستخدم وحده.</li>",
         trans_sec_title: "الشفافية وطريقة الحذف الكامل",
-        trans_sec_desc: "ماذا يحدث في نظامك؟ وكيف تحذف الأداة كلياً بنقرة واحدة دون ترك أي أثر",
+        trans_sec_desc: "ماذا يحدث في نظامك؟ وكيف تحذف الأداة كلياً دون ترك أي أثر",
         trans_q1_title: "1. ماذا يحدث في نظامك عند التثبيت؟ (Linux & Windows)",
         trans_card1_title: "📦 عزل تام (Zero Pollution)",
-        trans_card1_desc: "جميع مكتبات الذكاء الاصطناعي (PyTorch, Demucs) تُثبت <strong>داخل مجلد البيئة <code>naqawa_env</code> فقط</strong>، ولا يتم تعديل أو تنزيل أي شيء في بايثون النظام أو مسارات النظام العامة.",
+        trans_card1_desc: "جميع المكتبات المطلوبة تُثبت <strong>داخل مجلد البيئة <code>naqawa_env</code> فقط</strong>، ولا يتم تعديل بايثون النظام أو مسارات النظام العامة.",
         trans_card2_title: "🧹 لا مساس بالسجل أو الإعدادات",
-        trans_card2_desc: "على نظام <strong>Windows</strong> لا يتم تعديل الـ Registry أبداً، وعلى <strong>Linux</strong> لا يتم تعديل أي ملفات ضبط بالنظام (Config files). الأداة محمولة بالكامل (Portable).",
-        trans_card3_title: "🔒 خصوصية وأمان مطلق",
-        trans_card3_desc: "في الخيار المحلي، تُعالج المقاطع وتُحفظ داخل مجلد <code>audio_cache</code> على قرصك، ولا يخرج أي مسار صوتي أو رابط خارج شبكتك الخاصة.",
+        trans_card2_desc: "على <strong>Windows</strong> لا يتم تعديل الـ Registry، وعلى <strong>Linux</strong> لا يتم تعديل ملفات ضبط النظام. الأداة محمولة بالكامل.",
+        trans_card3_title: "🔐 خصوصية محلية وكاش مشفّر",
+        trans_card3_desc: "في الخيار المحلي، تُعالج المقاطع على جهازك وتُحفظ مؤقتاً بشكل مشفّر داخل مجلد <code>audio_cache</code> دون إرسال بيانات لأي طرف خارجي.",
         trans_q2_title: "2. طريقة الحذف والإزالة الكاملة (Clean Uninstall)",
         uninst_step1_strong: "الخطوة 1: إزالة الإضافة من المتصفح:",
         uninst_step1_desc: "اضغط بالزر الأيمن على أيقونة «نقاوة» في شريط أدوات المتصفح واختر <strong>«إزالة من Chrome...» (Remove from Chrome)</strong>.",
-        uninst_step2_strong: "الخطوة 2: إزالة السيرفر ومكتباته واستعادة المساحة:",
-        uninst_step2_desc: "لحذف كافة الملفات والمكتبات المعزولة ومجلدات الكاش، اختر نظامك ونفّذ أمر الحذف أدناه في الطرفية/CMD بمجلد المشروع:",
+        uninst_step2_strong: "الخطوة 2: إزالة السيرفر ومكتباته ومجلدات الكاش:",
+        uninst_step2_desc: "لحذف كافة الملفات والمكتبات المعزولة ومجلدات الكاش وملف الإعداد المحلي داخل المجلد الذي اخترته، اختر نظامك ونفّذ الأمر أدناه:",
         uninst_step3_strong: "الخطوة 3: حذف مجلد الإضافة يدوياً:",
         uninst_step3_desc: "الملفات الوحيدة المتبقية على جهازك ستكون مجلد الإضافة الذي قمت بفكه من <code>naqawa.zip</code>، ويمكنك حذفه يدوياً كأي مجلد عادي في أي وقت.",
-        win_uninst_note: "💡 <strong>بخصوص البرامج المساعدة الإضافية (Windows):</strong><ul style='margin-right: 20px; margin-top: 6px;'><li><strong>بايثون (Python 3.13+):</strong> إن قمت بتثبيته من <em>Microsoft Store</em>، يمكنك تركه في جهازك للاستفادة منه، أو إلغاء تثبيته بسهولة بالبحث عنه في قائمة ابدأ ⬅️ كليك يمين ⬅️ إلغاء التثبيت (Uninstall).</li><li><strong>حزمة Visual C++ (vc_redist x64):</strong> يُنصح بشدة بتركها على جهازك لأنها حزمة نظام أساسية ومفيدة للألعاب ومعظم برامج ويندوز، ولكن يمكنك حذفها من لوحة التحكم (Settings ⬅️ Apps ⬅️ Installed Apps) إن أردت ذلك.</li></ul>",
+        win_uninst_note: "💡 <strong>بخصوص البرامج المساعدة الإضافية (Windows):</strong><ul style='margin-right: 20px; margin-top: 6px;'><li><strong>بايثون (Python 3.13+):</strong> إن قمت بتثبيته من <em>Microsoft Store</em>، يمكنك تركه أو إلغاء تثبيته بالبحث عنه في قائمة ابدأ ⬅️ كليك يمين ⬅️ إلغاء التثبيت (Uninstall).</li><li><strong>حزمة Visual C++ (vc_redist x64):</strong> يُنصح بتركها لأنها حزمة نظام أساسية للعديد من البرامج والألعاب، أو حذفها من الإعدادات (Settings ⬅️ Apps ⬅️ Installed Apps).</li></ul>",
         uninst_tab_linux: "🐧 حذف على Linux",
         uninst_tab_windows: "🪟 حذف على Windows",
-        uninst_danger_box: "⚠️ <strong>النتيجة بعد الحذف:</strong> يُحذف مجلد البيئة وكافة المقاطع المعالجة وملفات التخزين المؤقت وملف السيرفر نهائياً، ويعود حاسوبك نظيفاً تماماً بنسبة 100% كما كان قبل التثبيت.",
-        footer_text: "مشروع <strong>نقاوة (Naqawa)</strong> مفتوح المصدر بالكامل لخدمة الجميع 🎧",
+        uninst_danger_box: "⚠️ <strong>النتيجة بعد الحذف:</strong> يُحذف مجلد البيئة وكافة ملفات الكاش المؤقتة والملف المرتبط بها (<code>.naqawa.key</code>) وملف السيرفر نهائياً، ويعود حاسوبك نظيفاً تماماً كما كان قبل التثبيت.",
+        footer_text: "مشروع <strong>نقاوة (Naqawa)</strong> مفتوح المصدر تحت رخصة <strong>MIT</strong> · للمزامنة الفورية داخل المتصفح فقط 🎧",
         copy_code_btn: "نسخ الكود 📋",
         copy_cmd_btn: "نسخ الأوامر 📋",
         copy_single_btn: "نسخ الأمر 📋",
         copied_text: "✓ تم النسخ"
       },
       en: {
-        page_title: "Naqawa | AI Music & Vocal Remover for YouTube",
+        page_title: "Naqawa | AI Music Remover for YouTube",
         logo_text: "Naqawa",
         github_btn: "⭐ GitHub Repository",
-        hero_badge: "100% Free & Open Source Project 🚀",
-        hero_title: "Remove Music from YouTube<br><span>with AI Audio Synchronization</span>",
-        hero_desc: "An open-source browser extension to isolate instruments from vocals in YouTube videos with good quality.",
+        hero_badge: "100% Free & Open Source Project (MIT) 🚀",
+        hero_title: "Remove Music from YouTube & Shorts<br><span>with Real-Time AI Audio Synchronization</span>",
+        hero_desc: "An open-source Chromium extension to remove background music and keep human vocals on YouTube & Shorts in real time inside the browser. (Not an audio downloader).",
         btn_install_top: "⬇️ Download & Install Extension (ZIP)",
         btn_cloud_guide: "☁️ Cloud Setup (Google Colab)",
         btn_local_guide: "💻 Local PC Setup",
-        btn_danger_guide: "🗑️ System Transparency & Clean Uninstall Guide",
-        feat1_title: "⚡ Synchronization",
-        feat1_desc: "Drift Guard matches audio and video timing even when seeking or changing playback speeds.",
-        feat2_title: "🧠 Demucs v4 AI",
-        feat2_desc: "Uses AI algorithms to separate audio frequencies.",
-        feat3_title: "🔒 Total Privacy & Flexibility",
-        feat3_desc: "Multiple options: Free cloud processing on Tesla T4 GPUs or local execution without sending data.",
-        install_sec_title: "Install the Extension in 10 Seconds",
+        btn_disclaimer_guide: "⚖️ Disclaimer, Transparency & Clean Uninstall",
+        feat1_title: "⚡ Smart Sync + Shorts & Ads",
+        feat1_desc: "Drift Guard keeps audio/video aligned, pauses cleanly on buffering or YouTube ads, and supports both Watch and Shorts.",
+        feat2_title: "🧠 AI Vocal Separation",
+        feat2_desc: "Powered by Demucs v4 to isolate human speech from background music. Quality depends on each track.",
+        feat3_title: "🔐 Privacy & Encrypted Cache",
+        feat3_desc: "Temporary cache files are encrypted and automatically purged after expiry, with Access Token protection for cloud sessions.",
+        feat4_title: "🛡️ Minimal Safe Permissions",
+        feat4_desc: "No &lt;all_urls&gt; permission. Strictly limited to YouTube and the local or HTTPS cloud server you choose.",
+        install_sec_title: "Install the Extension",
         install_sec_desc: "Compatible with all Chromium browsers (Chrome / Edge / Brave)",
         install_step1_title: "Step 1: Download & Extract:",
-        install_step1_desc: "Download the extension ZIP archive from the button below and extract it into a standalone folder (ensure the folder directly contains the core extension files):",
+        install_step1_desc: "Download the extension ZIP archive below and extract it into a standalone folder (ensure it directly contains the core extension files):",
         install_download_zip_btn: "📦 Download naqawa.zip",
         files_box_title: "📁 Standalone Folder Structure (Extension Contents):",
-        file_desc_manifest: "The core identity and configuration file required by the browser to load extension permissions.",
-        file_desc_pop_html: "The popup interface window that opens when clicking the extension icon to toggle (Local / Cloud).",
-        file_desc_pop_js: "The popup script responsible for saving server URLs and sending isolation commands.",
-        file_desc_content_js: "The execution engine inside YouTube; mutes original audio, plays clean vocal track, and ensures real-time lip sync (Drift Guard).",
-        file_desc_icon: "The official extension logo icon shown in your browser toolbar.",
-        install_step2_title: "Step 2: Open Extensions Manager:",
-        install_step2_desc: "Open your browser and navigate to: <code>chrome://extensions</code> (or <code>edge://extensions</code> in Microsoft Edge).",
+        file_desc_manifest: "Minimal-permission manifest read by the browser to load the extension safely.",
+        file_desc_pop_html: "Popup UI to toggle (Local / Cloud), enter the cloud Access Token, view progress, or stop playback.",
+        file_desc_pop_js: "Manages modes, saves settings, requests custom HTTPS server permission when needed, and tracks live status.",
+        file_desc_content_js: "YouTube playback engine: mutes original audio, plays synced vocals, and handles ads and buffering.",
+        file_desc_icon: "The extension logo icon displayed in the browser toolbar.",
+        install_step2_title: "Step 2: Open Extensions Page:",
+        install_step2_desc: "Navigate to <code>chrome://extensions</code> (or <code>edge://extensions</code> in Microsoft Edge).",
         install_step3_title: "Step 3: Enable Developer Mode & Load Folder:",
-        install_step3_desc: "Enable <strong>Developer mode</strong> in the top corner, click <strong>Load unpacked</strong>, and select the <strong>standalone folder directly containing the <code>manifest.json</code> file</strong>.",
-        install_success_box: "🎉 <strong>Congrats!</strong> The Naqawa icon will appear in your browser toolbar, ready to use anytime.",
+        install_step3_desc: "Turn on <strong>Developer mode</strong>, click <strong>Load unpacked</strong>, and select the <strong>standalone folder directly containing <code>manifest.json</code></strong>.",
+        install_success_box: "🎉 <strong>Congrats!</strong> The Naqawa icon is now in your browser toolbar and ready to use.",
         cloud_sec_title: "Cloud Setup (Google Colab)",
-        cloud_sec_desc: "Harness free cloud Tesla T4 GPUs with zero impact on your local computer",
-        cloud_step1: "Open <a href='https://colab.research.google.com' target='_blank' style='color: var(--primary-light);'>Google Colab</a> and sign in with your Google account.",
+        cloud_sec_desc: "Use free Tesla T4 GPUs with zero impact on your PC and Access Token protection",
+        cloud_step1: "Open <a href='https://colab.research.google.com' target='_blank' rel='noopener' style='color: var(--primary-light);'>Google Colab</a> and sign in (or open <code>Naqawa_Cloud.ipynb</code> from GitHub).",
         cloud_step2: "Click <strong>New notebook</strong>.",
-        cloud_step3: "From the top menu, click <strong>Edit</strong> then select <strong>Notebook settings</strong>.",
+        cloud_step3: "From the top menu, click <strong>Runtime</strong> then <strong>Change runtime type</strong>.",
         cloud_step4: "Under <em>Hardware accelerator</em>, choose <strong>T4 GPU</strong> and click <strong>Save</strong>.",
-        cloud_step5: "Paste the Python script below into the code cell and click <strong>Run ▶️</strong>:",
-        cloud_tip_box: "💡 <strong>Important Cloud Notes:</strong><ul style='margin-left: 20px; margin-top: 6px;'><li><strong>Keep tab open:</strong> You must keep the Google Colab browser tab open while listening for the server to process audio.</li><li><strong>Reusable URL:</strong> You can use the same server URL for unlimited videos as long as the Colab tab is running.</li><li><strong>Troubleshooting & Reset:</strong> If the code does not work or you encounter any error, go to the top menu <span dir='ltr'><strong>Runtime ➡️ Disconnect and delete runtime</strong></span> to reset the session cleanly, then re-run the cell to generate a fresh link.</li></ul>",
+        cloud_step5: "Paste the script below into the cell and click <strong>Run ▶️</strong>:",
+        colab_code_label: "Cloud Run Script (Google Colab)",
+        cloud_tip_box: "💡 <strong>Important Cloud Notes:</strong><ul style='margin-left: 20px; margin-top: 6px;'><li><strong>Paste both values:</strong> Copy both the <strong>HTTPS URL</strong> and the <strong>Access Token</strong> into the extension's Cloud tab. Do not share them.</li><li><strong>Keep tab open:</strong> Keep the Colab tab open while watching so the server stays active.</li><li><strong>Session rotation:</strong> The URL and Access Token regenerate whenever you restart Colab.</li><li><strong>Troubleshooting:</strong> Go to <span dir='ltr'><strong>Runtime ➡️ Disconnect and delete runtime</strong></span>, then re-run the cell.</li></ul>",
         local_sec_title: "Local PC Setup (On Your Machine)",
-        local_sec_desc: "Run AI processing locally on your CPU or NVIDIA CUDA GPU",
-        local_step1_box_title: "Step 1: Download the local server script",
+        local_sec_desc: "Run processing locally on your CPU or NVIDIA CUDA GPU",
+        local_step1_box_title: "Optional: Download the server script manually (auto-downloaded in Step 1)",
         local_download_py_btn: "⬇️ Download local_server.py (1-Click)",
+        local_manual_place_note: "⚠️ If you download the file manually with this button, place it at this exact path:",
         local_tab_os_label: "Select your Operating System:",
         local_tab_hw_label: "Select your Processing Hardware:",
         local_tab_hw_cpu: "💻 CPU (Guaranteed for all PCs)",
         local_tab_hw_gpu: "⚡ NVIDIA GPU (CUDA)",
-        win_prereq_box: "💡 <strong>Essential Windows Prerequisites (One-time only before starting):</strong><ul style='margin-left: 20px; margin-top: 6px;'><li><strong>Install Python:</strong> Ensure you have <strong>Python 3.13</strong> (or later) installed for free from <a href='https://apps.microsoft.com/detail/9pnrbtzxmb4z' target='_blank' style='color: var(--gold);'>Microsoft Store</a>.</li><li><strong>Visual C++ x64:</strong> Download and install <a href='https://aka.ms/vs/17/release/vc_redist.x64.exe' target='_blank' style='color: var(--primary-light);'>vc_redist.x64.exe</a> to run AI DLL libraries smoothly without errors.</li></ul>",
-        local_step2_title: "Step 2: Initial Setup (Run Once Only)",
-        local_step2_desc: "Open your Terminal / Command Prompt and run the commands below in order (everything will be set up and run inside your Downloads folder automatically):",
-        local_step3_title: "Step 3: Daily Usage (Whenever you want to use Naqawa)",
-        local_daily_box: "✅ <strong>No reinstall needed!</strong> Every time you open your PC and want to isolate music, simply run this one-line command:",
-        local_cache_tip: "💡 <strong>Where are processed tracks stored?</strong><br>Tracks are cached locally in the <code>audio_cache</code> folder inside your Downloads folder. You can customize the path by passing: <code>--cache-dir \"your_path\"</code> when starting the server.",
+        local_path_label: "Choose install & run folder (type any custom path you like):",
+        local_path_hint: "All setup, daily run, and uninstall commands update automatically for this path, and <code>local_server.py</code> is downloaded directly into it.",
+        local_path_placeholder_linux: "Example: ~/Naqawa or /opt/naqawa",
+        local_path_placeholder_windows: "Example: %USERPROFILE%\\Naqawa or D:\\Naqawa",
+        win_prereq_box: "💡 <strong>Essential Windows Prerequisites (One-time only):</strong><ul style='margin-left: 20px; margin-top: 6px;'><li><strong>Install Python:</strong> Ensure <strong>Python 3.13</strong> (or later) is installed from <a href='https://apps.microsoft.com/detail/9pnrbtzxmb4z' target='_blank' rel='noopener' style='color: var(--gold);'>Microsoft Store</a>.</li><li><strong>Visual C++ x64:</strong> Download and install <a href='https://aka.ms/vs/17/release/vc_redist.x64.exe' target='_blank' rel='noopener' style='color: var(--primary-light);'>vc_redist.x64.exe</a> to avoid DLL errors.</li></ul>",
+        local_step2_title: "Step 1: Initial Setup (Run Once Only)",
+        local_step2_desc: "Open Terminal / CMD and run these commands in order (the folder will be created and <code>local_server.py</code> downloaded automatically inside your chosen path):",
+        local_step3_title: "Step 2: Daily Usage",
+        local_daily_box: "✅ <strong>No reinstall needed!</strong> Each time you want to use Naqawa locally, just run:",
+        local_cache_tip: "💡 <strong>Where are temporary cache files stored?</strong><br>Encrypted cache files live in <code>audio_cache</code> alongside <code>README_NOTICE.txt</code> and are auto-deleted after 48 hours on startup. Customize via <code>--cache-dir \"path\"</code>.",
+        disc_sec_title: "Disclaimer",
+        disc_sec_desc: "Clear statement of Naqawa's sole purpose and liability boundaries",
+        disc_box_title: "This Tool is NOT a YouTube Audio Downloader",
+        disc_list: "<li><strong>NOT a Downloader:</strong> Naqawa is strictly NOT designed, intended, or authorized to download, rip, archive, or redistribute audio files from YouTube for offline use.</li><li><strong>Sole Purpose:</strong> Temporary, real-time in-browser audio synchronization while watching YouTube directly. Cache files are encrypted and automatically purged after 48 hours.</li><li><strong>Liability:</strong> Provided open source under the <strong>MIT License</strong> (<code>AS IS</code>) without warranty of any kind. The author disclaims all liability for misuse or violation of YouTube's Terms of Service, copyright laws, or local regulations.</li><li><strong>User Responsibility:</strong> Any attempt to tamper with files or repurpose this tool for downloading is strictly the sole responsibility of the user.</li>",
         trans_sec_title: "System Transparency & Clean Uninstall",
-        trans_sec_desc: "What happens on your system? How to completely delete everything in one click with zero leftovers.",
-        trans_q1_title: "1. What happens on your machine during setup? (Linux & Windows)",
+        trans_sec_desc: "What happens on your system and how to remove everything cleanly",
+        trans_q1_title: "1. What happens during setup? (Linux & Windows)",
         trans_card1_title: "📦 Zero Pollution",
-        trans_card1_desc: "All AI packages (PyTorch, Demucs) are installed <strong>inside the <code>naqawa_env</code> virtual environment folder only</strong>. System Python remains completely untouched.",
-        trans_card2_title: "🧹 No Registry/Config Alterations",
-        trans_card2_desc: "Zero registry changes on <strong>Windows</strong>, zero system config modifications on <strong>Linux</strong>. Completely portable and self-contained.",
-        trans_card3_title: "🔒 Absolute Privacy",
-        trans_card3_desc: "In local mode, all audio processing and caching occurs strictly on your local disk. No audio or links leave your private network.",
-        trans_q2_title: "2. Clean & Complete Uninstallation Guide",
+        trans_card1_desc: "All required packages install <strong>inside <code>naqawa_env</code> only</strong>. System Python remains untouched.",
+        trans_card2_title: "🧹 No Registry/Config Changes",
+        trans_card2_desc: "Zero registry changes on <strong>Windows</strong> and zero system config edits on <strong>Linux</strong>. Completely portable.",
+        trans_card3_title: "🔐 Local Privacy & Encrypted Cache",
+        trans_card3_desc: "In local mode, tracks are processed on your PC and stored temporarily encrypted in <code>audio_cache</code> without sending data externally.",
+        trans_q2_title: "2. Clean & Complete Uninstallation",
         uninst_step1_strong: "Remove the extension from your browser:",
-        uninst_step1_desc: "Right-click the Naqawa icon in your browser toolbar and click <strong>'Remove from Chrome...'</strong>.",
-        uninst_step2_strong: "Delete the local server, virtual environment, and cache:",
-        uninst_step2_desc: "To permanently remove all environment files and cached tracks, select your OS and run this single cleanup command in your project folder:",
-        uninst_step3_strong: "Delete the extension folder manually:",
-        uninst_step3_desc: "The only remaining files on your machine will be the extracted folder from <code>naqawa.zip</code>, which you can simply delete manually like any regular folder at any time.",
-        win_uninst_note: "💡 <strong>Regarding Supplementary Software (Windows):</strong><ul style='margin-left: 20px; margin-top: 6px;'><li><strong>Python 3.13+:</strong> If installed from the <em>Microsoft Store</em>, you can keep it or easily uninstall it by right-clicking its icon in the Start Menu and selecting 'Uninstall'.</li><li><strong>Visual C++ (vc_redist x64):</strong> It is recommended to keep it as it is a safe system component used by many games and apps, but you can also uninstall it from Windows Settings ➡️ Installed Apps if you wish.</li></ul>",
+        uninst_step1_desc: "Right-click the Naqawa icon in your toolbar and choose <strong>'Remove from Chrome...'</strong>.",
+        uninst_step2_strong: "Delete the server, virtual environment & cache folders:",
+        uninst_step2_desc: "Select your OS and run this cleanup command inside your chosen folder:",
+        uninst_step3_strong: "Delete the extracted extension folder:",
+        uninst_step3_desc: "The only remaining files will be the folder extracted from <code>naqawa.zip</code>, which you can delete manually anytime.",
+        win_uninst_note: "💡 <strong>Supplementary Software (Windows):</strong><ul style='margin-left: 20px; margin-top: 6px;'><li><strong>Python 3.13+:</strong> Keep it or uninstall via Start Menu ➡️ right-click ➡️ Uninstall.</li><li><strong>Visual C++ (vc_redist x64):</strong> Recommended to keep for other apps/games, or remove via Settings ➡️ Apps ➡️ Installed Apps.</li></ul>",
         uninst_tab_linux: "🐧 Delete on Linux",
         uninst_tab_windows: "🪟 Delete on Windows",
-        uninst_danger_box: "⚠️ <strong>Result after deletion:</strong> The environment folder, cached audio tracks, python caches, and server file are permanently erased. Your PC returns 100% clean.",
-        footer_text: "<strong>Naqawa Project</strong> is 100% Open Source for the Community 🎧",
+        uninst_danger_box: "⚠️ <strong>After deletion:</strong> The environment, encrypted cache, its companion file (<code>.naqawa.key</code>), and server script are completely removed.",
+        footer_text: "<strong>Naqawa</strong> is open source under the <strong>MIT License</strong> · For real-time in-browser sync only 🎧",
         copy_code_btn: "Copy Code 📋",
         copy_cmd_btn: "Copy Commands 📋",
         copy_single_btn: "Copy Command 📋",
@@ -1329,105 +1324,175 @@ print("="*60 + "\n")</pre>
       }
     };
 
+    const SERVER_RAW_URL = "https://raw.githubusercontent.com/saborbz/naqawa/main/local_server.py";
+
+    const pathPresets = {
+      linux: [
+        { label: "📁 Naqawa", value: "~/Naqawa" },
+        { label: "⬇️ Downloads", value: "~/Downloads" },
+        { label: "🖥️ Desktop", value: "~/Desktop/Naqawa" }
+      ],
+      windows: [
+        { label: "📁 Naqawa", value: "%USERPROFILE%\\Naqawa" },
+        { label: "⬇️ Downloads", value: "%USERPROFILE%\\Downloads" },
+        { label: "🖥️ Desktop", value: "%USERPROFILE%\\Desktop\\Naqawa" }
+      ]
+    };
+
+    const customPaths = {
+      linux: localStorage.getItem('naqawa_path_linux') || "~/Naqawa",
+      windows: localStorage.getItem('naqawa_path_windows') || "%USERPROFILE%\\Naqawa"
+    };
+
     let currentLang = localStorage.getItem('naqawa_lang') || 'ar';
     let currentOS = 'linux';
     let currentHW = 'cpu';
     let currentUninstallOS = 'linux';
 
-    const commandsData = {
-      linux: {
-        cpu: {
-          setupTitle: { ar: "أوامر التثبيت الأولي (Linux + CPU)", en: "Initial Setup Commands (Linux + CPU)" },
-          setupCode: `# 1. الانتقال لمجلد التنزيلات وتثبيت FFmpeg
-cd ~/Downloads
-sudo pacman -S --needed ffmpeg || sudo apt install -y ffmpeg || sudo dnf install -y ffmpeg
+    function formatLinuxPath(raw) {
+      let p = (raw || "").trim() || "~/Naqawa";
+      if (p.length > 1) p = p.replace(/\/+$/, "");
+      if (p === "~") return '"$HOME"';
+      if (p.startsWith("~/")) return `"$HOME/${p.slice(2).replace(/"/g, '\\"')}"`;
+      return `"${p.replace(/"/g, '\\"')}"`;
+    }
 
-# 2. إنشاء بيئة العمل الافتراضية
+    function formatWindowsPath(raw) {
+      let p = (raw || "").trim() || "%USERPROFILE%\\Naqawa";
+      if (!/^[A-Za-z]:\\?$/.test(p)) {
+        p = p.replace(/[\\/]+$/, "");
+      }
+      return `"${p.replace(/"/g, "")}"`;
+    }
+
+    function buildSetupCommand(os, hw, rawPath) {
+      const torchIndex = hw === "gpu"
+        ? "https://download.pytorch.org/whl/cu121"
+        : "https://download.pytorch.org/whl/cpu";
+
+      if (os === "linux") {
+        const quoted = formatLinuxPath(rawPath);
+        const torchComment = hw === "gpu"
+          ? "# 4. تثبيت PyTorch CUDA وبقية الحزم المطلوبة"
+          : "# 4. تثبيت PyTorch للـ CPU وبقية الحزم المطلوبة";
+        const runComment = hw === "gpu"
+          ? "# 5. تشغيل السيرفر على كرت الشاشة"
+          : "# 5. تشغيل السيرفر المحلي";
+
+        return `# 1. إنشاء المجلد والانتقال إليه وتثبيت FFmpeg وcurl
+mkdir -p ${quoted} && cd ${quoted}
+sudo pacman -S --needed ffmpeg curl || sudo apt install -y ffmpeg curl || sudo dnf install -y ffmpeg curl
+
+# 2. تنزيل local_server.py تلقائياً داخل المجلد
+curl -fsSL -o local_server.py ${SERVER_RAW_URL}
+
+# 3. إنشاء بيئة العمل الافتراضية
 python3 -m venv naqawa_env
 
-# 3. تثبيت PyTorch للـ CPU وبقية الحزم داخل البيئة مباشرة
-./naqawa_env/bin/pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-./naqawa_env/bin/pip install fastapi uvicorn yt-dlp demucs soundfile scipy
+${torchComment}
+./naqawa_env/bin/pip install torch torchaudio --index-url ${torchIndex}
+./naqawa_env/bin/pip install -U fastapi "uvicorn[standard]" "yt-dlp[default,curl-cffi,deno]" demucs cryptography soundfile scipy
 
-# 4. تشغيل السيرفر المحلي
-./naqawa_env/bin/python local_server.py`,
-          dailyTitle: { ar: "أمر التشغيل اليومي (Linux)", en: "Daily Run Command (Linux)" },
-          dailyCode: `cd ~/Downloads
-./naqawa_env/bin/python local_server.py`
-        },
-        gpu: {
-          setupTitle: { ar: "أوامر التثبيت الأولي (Linux + NVIDIA GPU CUDA)", en: "Initial Setup Commands (Linux + NVIDIA GPU CUDA)" },
-          setupCode: `# 1. الانتقال لمجلد التنزيلات وتثبيت FFmpeg
-cd ~/Downloads
-sudo pacman -S --needed ffmpeg || sudo apt install -y ffmpeg || sudo dnf install -y ffmpeg
+${runComment}
+./naqawa_env/bin/python local_server.py`;
+      }
 
-# 2. إنشاء بيئة العمل الافتراضية
-python3 -m venv naqawa_env
+      const quoted = formatWindowsPath(rawPath);
+      const torchComment = hw === "gpu"
+        ? ":: 4. تثبيت PyTorch لكرت الشاشة CUDA وكافة الحزم المطلوبة"
+        : ":: 4. تثبيت PyTorch للمعالج وكافة الحزم المطلوبة";
+      const runComment = hw === "gpu"
+        ? ":: 5. تشغيل السيرفر على كرت الشاشة"
+        : ":: 5. تشغيل السيرفر المحلي";
 
-# 3. تثبيت PyTorch الداعم لكروت إنفيديا CUDA وبقية الحزم
-./naqawa_env/bin/pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu121
-./naqawa_env/bin/pip install fastapi uvicorn yt-dlp demucs soundfile scipy
+      return `:: 1. إنشاء المجلد والانتقال إليه
+if not exist ${quoted} mkdir ${quoted}
+cd /d ${quoted}
 
-# 4. تشغيل السيرفر على كرت الشاشة
-./naqawa_env/bin/python local_server.py`,
-          dailyTitle: { ar: "أمر التشغيل اليومي (Linux)", en: "Daily Run Command (Linux)" },
-          dailyCode: `cd ~/Downloads
-./naqawa_env/bin/python local_server.py`
-        }
-      },
-      windows: {
-        cpu: {
-          setupTitle: { ar: "أوامر التثبيت الأولي (Windows + CPU)", en: "Initial Setup Commands (Windows + CPU)" },
-          setupCode: `:: 1. الانتقال لمجلد التنزيلات وإنشاء بيئة العمل الافتراضية
-cd %USERPROFILE%\\Downloads
+:: 2. تنزيل local_server.py تلقائياً داخل المجلد
+curl.exe -fsSL -o local_server.py ${SERVER_RAW_URL}
+
+:: 3. إنشاء بيئة العمل الافتراضية
 python -m venv naqawa_env
 
-:: 2. تثبيت PyTorch للمعالج وكافة الحزم المساعدة
-naqawa_env\\Scripts\\pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-naqawa_env\\Scripts\\pip install fastapi uvicorn yt-dlp demucs soundfile scipy
-naqawa_env\\Scripts\\pip install imageio-ffmpeg
+${torchComment}
+naqawa_env\\Scripts\\pip install torch torchaudio --index-url ${torchIndex}
+naqawa_env\\Scripts\\pip install -U fastapi "uvicorn[standard]" "yt-dlp[default,curl-cffi,deno]" demucs cryptography soundfile scipy imageio-ffmpeg
 
-:: 3. تشغيل السيرفر المحلي
-naqawa_env\\Scripts\\python local_server.py`,
-          dailyTitle: { ar: "أمر التشغيل اليومي (Windows)", en: "Daily Run Command (Windows)" },
-          dailyCode: `cd %USERPROFILE%\\Downloads
-naqawa_env\\Scripts\\python local_server.py`
-        },
-        gpu: {
-          setupTitle: { ar: "أوامر التثبيت الأولي (Windows + NVIDIA GPU CUDA)", en: "Initial Setup Commands (Windows + NVIDIA GPU CUDA)" },
-          setupCode: `:: 1. الانتقال لمجلد التنزيلات وإنشاء بيئة العمل الافتراضية
-cd %USERPROFILE%\\Downloads
-python -m venv naqawa_env
+${runComment}
+naqawa_env\\Scripts\\python local_server.py`;
+    }
 
-:: 2. تثبيت PyTorch لكرت الشاشة CUDA وكافة الحزم المساعدة
-naqawa_env\\Scripts\\pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu121
-naqawa_env\\Scripts\\pip install fastapi uvicorn yt-dlp demucs soundfile scipy
-naqawa_env\\Scripts\\pip install imageio-ffmpeg
+    function buildDailyCommand(os, rawPath) {
+      if (os === "linux") {
+        return `cd ${formatLinuxPath(rawPath)}
+./naqawa_env/bin/python local_server.py`;
+      }
+      return `cd /d ${formatWindowsPath(rawPath)}
+naqawa_env\\Scripts\\python local_server.py`;
+    }
 
-:: 3. تشغيل السيرفر على كرت الشاشة
-naqawa_env\\Scripts\\python local_server.py`,
-          dailyTitle: { ar: "أمر التشغيل اليومي (Windows)", en: "Daily Run Command (Windows)" },
-          dailyCode: `cd %USERPROFILE%\\Downloads
-naqawa_env\\Scripts\\python local_server.py`
+    function buildUninstallCommand(os, rawPath) {
+      if (os === "linux") {
+        return `# الانتقال للمجلد وحذف كافة الملفات والمجلدات التابعة لنقاوة
+cd ${formatLinuxPath(rawPath)} && rm -rf naqawa_env audio_cache __pycache__ naqawa_* temp_* .naqawa.key local_server.py`;
+      }
+      return `:: الانتقال للمجلد وحذف كافة الملفات والمجلدات التابعة لنقاوة
+cd /d ${formatWindowsPath(rawPath)} && (rmdir /s /q naqawa_env audio_cache __pycache__ 2>nul & del /f /q /a .naqawa.key local_server.py 2>nul)`;
+    }
+
+    function getSetupTitle(os, hw, lang) {
+      if (os === "linux" && hw === "cpu") {
+        return lang === "ar" ? "أوامر التثبيت الأولي (Linux + CPU)" : "Initial Setup Commands (Linux + CPU)";
+      }
+      if (os === "linux" && hw === "gpu") {
+        return lang === "ar" ? "أوامر التثبيت الأولي (Linux + NVIDIA GPU CUDA)" : "Initial Setup Commands (Linux + NVIDIA GPU CUDA)";
+      }
+      if (os === "windows" && hw === "cpu") {
+        return lang === "ar" ? "أوامر التثبيت الأولي (Windows + CPU)" : "Initial Setup Commands (Windows + CPU)";
+      }
+      return lang === "ar" ? "أوامر التثبيت الأولي (Windows + NVIDIA GPU CUDA)" : "Initial Setup Commands (Windows + NVIDIA GPU CUDA)";
+    }
+
+    function renderPathControls() {
+      const input = document.getElementById('installPathInput');
+      const presetsContainer = document.getElementById('pathPresets');
+      const activeVal = customPaths[currentOS];
+
+      input.value = activeVal;
+      input.placeholder = currentOS === 'linux'
+        ? i18nData[currentLang].local_path_placeholder_linux
+        : i18nData[currentLang].local_path_placeholder_windows;
+
+      presetsContainer.innerHTML = "";
+      pathPresets[currentOS].forEach(preset => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'preset-btn' + (activeVal.trim() === preset.value ? ' active' : '');
+        btn.textContent = preset.label;
+        btn.onclick = () => {
+          customPaths[currentOS] = preset.value;
+          localStorage.setItem(`naqawa_path_${currentOS}`, preset.value);
+          renderPathControls();
+          updateLocalCommands();
+          updateUninstallCommands();
+        };
+        presetsContainer.appendChild(btn);
+      });
+    }
+
+    function onPathInput(val) {
+      customPaths[currentOS] = val;
+      localStorage.setItem(`naqawa_path_${currentOS}`, val);
+      const buttons = document.querySelectorAll('#pathPresets .preset-btn');
+      pathPresets[currentOS].forEach((preset, idx) => {
+        if (buttons[idx]) {
+          buttons[idx].classList.toggle('active', val.trim() === preset.value);
         }
-      }
-    };
-
-    const uninstallData = {
-      linux: {
-        title: { ar: "أمر الحذف الكامل واستعادة المساحة (Linux Terminal)", en: "Complete Cleanup Command (Linux Terminal)" },
-        code: `# الانتقال لمجلد التنزيلات وحذف كافة الملفات والمجلدات المعزولة
-cd ~/Downloads
-rm -rf naqawa_env audio_cache __pycache__ temp_* local_server.py`
-      },
-      windows: {
-        title: { ar: "أمر الحذف الكامل واستعادة المساحة (Windows CMD)", en: "Complete Cleanup Command (Windows CMD)" },
-        code: `:: الانتقال لمجلد التنزيلات وحذف كافة الملفات والمجلدات المعزولة
-cd %USERPROFILE%\\Downloads
-rmdir /s /q naqawa_env audio_cache __pycache__
-del local_server.py`
-      }
-    };
+      });
+      updateLocalCommands();
+      updateUninstallCommands();
+    }
 
     function applyLanguage(lang) {
       currentLang = lang;
@@ -1450,38 +1515,62 @@ del local_server.py`
       document.getElementById('btnUninstLinux').innerText = i18nData[lang].uninst_tab_linux;
       document.getElementById('btnUninstWindows').innerText = i18nData[lang].uninst_tab_windows;
 
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        if (!btn.classList.contains('copied')) {
+          const span = btn.querySelector('.copy-text');
+          if (!span) return;
+          const id = btn.getAttribute('onclick') || '';
+          if (id.includes('colab-code')) span.innerText = i18nData[lang].copy_code_btn;
+          else if (id.includes('setup-commands')) span.innerText = i18nData[lang].copy_cmd_btn;
+          else span.innerText = i18nData[lang].copy_single_btn;
+        }
+      });
+
+      renderPathControls();
       updateLocalCommands();
       updateUninstallCommands();
     }
 
     function toggleLanguage() {
-      const nextLang = (currentLang === 'ar' ? 'en' : 'ar');
-      applyLanguage(nextLang);
+      applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
     }
 
     function updateLocalCommands() {
-      const data = commandsData[currentOS][currentHW];
-      document.getElementById('setup-title').innerText = data.setupTitle[currentLang];
-      document.getElementById('setup-commands').innerText = data.setupCode;
-      document.getElementById('daily-title').innerText = data.dailyTitle[currentLang];
-      document.getElementById('daily-commands').innerText = data.dailyCode;
+      const rawPath = customPaths[currentOS];
+      document.getElementById('setup-title').innerText = getSetupTitle(currentOS, currentHW, currentLang);
+      document.getElementById('setup-commands').innerText = buildSetupCommand(currentOS, currentHW, rawPath);
+      document.getElementById('daily-title').innerText = currentOS === 'linux'
+        ? (currentLang === 'ar' ? "أمر التشغيل اليومي (Linux)" : "Daily Run Command (Linux)")
+        : (currentLang === 'ar' ? "أمر التشغيل اليومي (Windows)" : "Daily Run Command (Windows)");
+      document.getElementById('daily-commands').innerText = buildDailyCommand(currentOS, rawPath);
 
       const winBox = document.getElementById('winPrereqBox');
       if (winBox) {
         winBox.style.display = (currentOS === 'windows') ? 'block' : 'none';
       }
+
+      const sep = currentOS === 'windows' ? '\\' : '/';
+      const fallback = currentOS === 'windows' ? '%USERPROFILE%\\Naqawa' : '~/Naqawa';
+      const basePath = (rawPath || "").trim().replace(/[\\/]+$/, "") || fallback;
+      const manualEl = document.getElementById('manualServerPath');
+      if (manualEl) {
+        manualEl.innerText = `${basePath}${sep}local_server.py`;
+      }
     }
 
     function updateUninstallCommands() {
-      const data = uninstallData[currentUninstallOS];
-      document.getElementById('uninstall-title').innerText = data.title[currentLang];
-      document.getElementById('uninstall-commands').innerText = data.code;
+      const title = currentUninstallOS === 'linux'
+        ? (currentLang === 'ar' ? "أمر الحذف الكامل واستعادة المساحة (Linux Terminal)" : "Complete Cleanup Command (Linux Terminal)")
+        : (currentLang === 'ar' ? "أمر الحذف الكامل واستعادة المساحة (Windows CMD)" : "Complete Cleanup Command (Windows CMD)");
+      document.getElementById('uninstall-title').innerText = title;
+      document.getElementById('uninstall-commands').innerText = buildUninstallCommand(currentUninstallOS, customPaths[currentUninstallOS]);
     }
 
     function setOS(os, btn) {
       currentOS = os;
       btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      renderPathControls();
       updateLocalCommands();
     }
 
@@ -1500,303 +1589,43 @@ del local_server.py`
     }
 
     function copyCode(elementId, btnElement) {
-      const btn = btnElement || (event && (event.currentTarget || event.target));
+      const btn = btnElement;
       const text = document.getElementById(elementId).innerText;
 
       navigator.clipboard.writeText(text).then(() => {
         const textSpan = btn.querySelector('.copy-text') || btn;
-        const originalText = textSpan.innerHTML;
-        textSpan.innerHTML = i18nData[currentLang].copied_text;
+        const originalText = textSpan.innerText;
+        textSpan.innerText = i18nData[currentLang].copied_text;
         btn.classList.add('copied');
 
         setTimeout(() => {
-          textSpan.innerHTML = originalText;
+          textSpan.innerText = originalText;
           btn.classList.remove('copied');
         }, 2000);
       });
     }
 
     async function downloadServerFile() {
-      const githubRawUrl = "https://raw.githubusercontent.com/saborbz/naqawa/main/local_server.py";
-
+      const githubRawUrl = `${SERVER_RAW_URL}?t=${Date.now()}`;
       try {
-        const response = await fetch(githubRawUrl + "?t=" + Date.now());
-        if (!response.ok) throw new Error("تعذر جلب الملف من GitHub");
-
+        const response = await fetch(githubRawUrl);
+        if (!response.ok) throw new Error("GitHub fetch failed");
         const serverPyContent = await response.text();
         const blob = new Blob([serverPyContent], { type: "text/x-python;charset=utf-8" });
+        const blobUrl = URL.createObjectURL(blob);
         const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
+        link.href = blobUrl;
         link.download = "local_server.py";
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
       } catch (err) {
-        console.warn("جاري استخدام النسخة الاحتياطية المدمجة المصححة:", err);
-        const fallbackContent = `import os, sys, glob, shutil, argparse, subprocess, re, gc, torch
-from fastapi import FastAPI, HTTPException, Request, BackgroundTasks
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import Response, JSONResponse
-import uvicorn, yt_dlp
-
-XOR_KEY = 0x5A
-HEADER_SIZE = 64
-
-FFMPEG_BIN = shutil.which("ffmpeg")
-if not FFMPEG_BIN:
-    try:
-        import imageio_ffmpeg
-        FFMPEG_BIN = imageio_ffmpeg.get_ffmpeg_exe()
-    except Exception:
-        FFMPEG_BIN = "ffmpeg"
-
-DEFAULT_CACHE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "audio_cache")
-parser = argparse.ArgumentParser(description="Naqawa Local Engine")
-parser.add_argument("--cache-dir", type=str, default=DEFAULT_CACHE_DIR, help="مسار حفظ الكاش المؤقت")
-args, _ = parser.parse_known_args()
-
-CACHE_DIR = os.path.abspath(args.cache_dir)
-os.makedirs(CACHE_DIR, exist_ok=True)
-DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
-
-NOTICE_FILE = os.path.join(CACHE_DIR, "README_NOTICE.txt")
-if not os.path.exists(NOTICE_FILE):
-    with open(NOTICE_FILE, "w", encoding="utf-8") as f:
-        f.write("""================================================================================
-           تنبيه هام حول ملفات التخزين المؤقت (نقاوة - Naqawa)
-           IMPORTANT NOTICE - Naqawa Temporary Cache Files
-================================================================================
-
-[ARABIC / العربية]
-1. الغرض التقني:
-هذا المجلد يحتوي على ملفات كاش مؤقتة بصيغة (.nq) ذات ترويسة تالفة برمجياً،
-وهي مخصصة حصرياً لمحرك المزامنة الفوري داخل المتصفح أثناء مشاهدة يوتيوب.
-
-2. إخلاء المسؤولية والاستخدام غير المصرح به:
-- هذه الأداة لم تُصنع لتكون برنامجاً لتنزيل الصوتيات أو حفظها على القرص.
-- لا يجوز شرعاً ولا أخلاقياً محاولة فك هذه الملفات أو استخراجها واستخدامها
-  خارج إطار المشاهدة المباحة على منصة يوتيوب.
-- ترويسة هذه الملفات تالفة برمجياً ولا يمكن تشغيلها بواسطة برامج الوسائط
-  التقليدية (مثل VLC أو Media Player)، ومحاولة التلاعب بها تتعارض مع الغرض
-  الأخلاقي للمشروع.
-
-المشروع مفتوح المصدر لخدمة النفع العام وتجنب المحتوى غير المناسب، والأمانة
-مسؤولية فردية أمام الله تعالى.
-
---------------------------------------------------------------------------------
-
-[ENGLISH / الإنجليزية]
-1. Technical Purpose:
-This directory contains temporary, header-scrambled cache files (.nq) generated
-exclusively for the real-time in-browser synchronization engine while watching
-YouTube videos.
-
-2. Disclaimer & Unauthorized Use:
-- This tool is strictly NOT designed, intended, or authorized to download, rip,
-  or store audio files for offline use outside YouTube.
-- Attempting to tamper with, reverse-engineer, or reconstruct these files for
-  offline playback violates the ethical and technical purpose of this project.
-- The binary headers of these files are deliberately corrupted; they cannot be
-  opened or played by standard media players (such as VLC or Windows Media Player).
-
-This project is open-source to provide a clean browsing experience. Personal
-integrity and ethical use remain the sole responsibility of the user.
-================================================================================
-""")
-
-print("="*60)
-print(f"🔥 تم تشغيل محرك نقاوة المحلي | المعالجة عبر: [{DEVICE.upper()}]")
-print(f"📁 مجلد الكاش المؤقت: {CACHE_DIR}")
-print(f"🔒 نظام حماية الملفات: ترويسة تالفة برمجياً (.nq)")
-print("="*60)
-
-app = FastAPI()
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"]
-)
-
-task_status = {}
-
-YTDL_OPTS = {
-    'quiet': True,
-    'no_warnings': True,
-    'extractor_args': {
-        'youtube': {
-            'player_client': ['tv_downgraded', 'tv', 'android', 'mweb'],
-            'player_skip': ['webpage', 'configs']
-        }
-    }
-}
-
-def extract_video_id(url: str):
-    patterns = [
-        r'(?:v=|\\/)([0-9A-Za-z_-]{11})(?:[&?]|$)',
-        r'youtu\\.be\\/([0-9A-Za-z_-]{11})',
-        r'embed\\/([0-9A-Za-z_-]{11})',
-        r'shorts\\/([0-9A-Za-z_-]{11})'
-    ]
-    for p in patterns:
-        m = re.search(p, url)
-        if m:
-            return m.group(1)
-    return None
-
-def scramble_and_save(raw_mp3_path: str, target_nq_path: str):
-    with open(raw_mp3_path, "rb") as f_in:
-        data = bytearray(f_in.read())
-    limit = min(len(data), HEADER_SIZE)
-    for i in range(limit):
-        data[i] ^= XOR_KEY
-    with open(target_nq_path, "wb") as f_out:
-        f_out.write(data)
-
-def read_unscrambled_chunk(file_path: str, start: int, length: int) -> bytes:
-    with open(file_path, "rb") as f:
-        f.seek(start)
-        chunk = bytearray(f.read(length))
-    if start < HEADER_SIZE:
-        overlap = min(len(chunk), HEADER_SIZE - start)
-        for i in range(overlap):
-            chunk[i] ^= XOR_KEY
-    return bytes(chunk)
-
-def background_processor(video_id: str, url: str):
-    cached_file = os.path.join(CACHE_DIR, f"{video_id}.nq")
-    work_dir = os.path.join(os.path.dirname(CACHE_DIR), f"temp_{video_id}")
-    os.makedirs(work_dir, exist_ok=True)
-    raw_tmpl = os.path.join(work_dir, "raw.%(ext)s")
-
-    try:
-        task_status[video_id] = {"status": "processing", "stage": "⬇️ سحب الصوت من يوتيوب..."}
-        download_opts = {**YTDL_OPTS, 'format': 'bestaudio/best', 'outtmpl': raw_tmpl}
-        with yt_dlp.YoutubeDL(download_opts) as ydl:
-            ydl.download([url])
-
-        downloaded = glob.glob(os.path.join(work_dir, "raw.*"))
-        if not downloaded:
-            raise Exception("فشل تنزيل ملف الصوت من يوتيوب")
-        raw_file = downloaded[0]
-
-        task_status[video_id] = {"status": "processing", "stage": "🎛️ تحويل الترددات إلى WAV..."}
-        input_wav = os.path.join(work_dir, "input.wav")
-        subprocess.run([FFMPEG_BIN, "-y", "-i", raw_file, "-vn", "-ar", "44100", "-ac", "2", input_wav], check=True)
-
-        task_status[video_id] = {"status": "processing", "stage": "🧠 فصل الموسيقى بنموذج Demucs v4..."}
-        cmd = [sys.executable, "-m", "demucs.separate", "--two-stems", "vocals", "-d", DEVICE, "-n", "htdemucs", "--segment", "7", "-o", work_dir, input_wav]
-        res = subprocess.run(cmd, capture_output=True, text=True)
-
-        if res.returncode != 0 and DEVICE == "cuda":
-            task_status[video_id] = {"status": "processing", "stage": "⚠️ تحويل تلقائي للمعالجة عبر CPU..."}
-            cmd_cpu = [sys.executable, "-m", "demucs.separate", "--two-stems", "vocals", "-d", "cpu", "-n", "htdemucs", "--segment", "7", "-o", work_dir, input_wav]
-            res = subprocess.run(cmd_cpu, capture_output=True, text=True)
-
-        if res.returncode != 0:
-            err_msg = res.stderr[-300:] if res.stderr else res.stdout[-300:]
-            raise Exception(f"خطأ Demucs: {err_msg.strip()}")
-
-        vocals_list = glob.glob(os.path.join(work_dir, "**", "vocals.wav"), recursive=True)
-        if not vocals_list:
-            raise Exception("تعذر العثور على مسار الصوت الناتج")
-        vocals_path = vocals_list[0]
-
-        task_status[video_id] = {"status": "processing", "stage": "🔒 إتلاف الترويسة وتجهيز الكاش..."}
-        temp_mp3 = os.path.join(work_dir, "clean.mp3")
-        subprocess.run([FFMPEG_BIN, "-y", "-i", vocals_path, "-b:a", "192k", temp_mp3], check=True)
-
-        scramble_and_save(temp_mp3, cached_file)
-        task_status[video_id] = {"status": "ready"}
-        print(f"✅ تمت معالجة المقطع بنجاح: {video_id}")
-
-    except Exception as e:
-        print(f"❌ خطأ معالجة محلي: {e}")
-        task_status[video_id] = {"status": "error", "detail": str(e)}
-    finally:
-        shutil.rmtree(work_dir, ignore_errors=True)
-        if torch.cuda.is_available():
-            torch.cuda.empty_cache()
-        gc.collect()
-
-@app.get("/")
-def health():
-    return {"status": "online", "mode": "local", "device": DEVICE, "cache_dir": CACHE_DIR}
-
-@app.get("/process")
-@app.post("/process")
-def process_video(url: str, background_tasks: BackgroundTasks):
-    video_id = extract_video_id(url)
-    if not video_id:
-        return JSONResponse(status_code=400, content={"detail": "رابط الفيديو غير صالح"})
-
-    cached_file = os.path.join(CACHE_DIR, f"{video_id}.nq")
-    if os.path.exists(cached_file):
-        return {"status": "ready", "video_id": video_id}
-
-    if video_id in task_status and task_status[video_id]["status"] == "processing":
-        return {"status": "processing", "video_id": video_id}
-
-    task_status[video_id] = {"status": "processing", "stage": "بدء جدولة المعالجة المحلية..."}
-    background_tasks.add_task(background_processor, video_id, url)
-    return {"status": "processing", "video_id": video_id}
-
-@app.get("/status/{video_id}")
-def status(video_id: str):
-    cached_file = os.path.join(CACHE_DIR, f"{video_id}.nq")
-    if os.path.exists(cached_file):
-        return {"status": "ready", "video_id": video_id}
-
-    if video_id in task_status:
-        return task_status[video_id]
-
-    return JSONResponse(status_code=404, content={"status": "error", "detail": "المقطع غير مسجل"})
-
-@app.get("/audio/{video_id}")
-def stream(video_id: str, request: Request):
-    file_path = os.path.join(CACHE_DIR, f"{video_id}.nq")
-    if not os.path.exists(file_path):
-        raise HTTPException(status_code=404, detail="الملف غير موجود")
-
-    file_size = os.path.getsize(file_path)
-    range_header = request.headers.get("range")
-
-    if range_header:
-        match = re.search(r"bytes=(\\d+)-(\\d*)", range_header)
-        if match:
-            start = int(match.group(1))
-            end = int(match.group(2)) if match.group(2) else file_size - 1
-            end = min(end, file_size - 1)
-            content_length = end - start + 1
-
-            chunk_data = read_unscrambled_chunk(file_path, start, content_length)
-            headers = {
-                "Content-Range": f"bytes {start}-{end}/{file_size}",
-                "Accept-Ranges": "bytes",
-                "Content-Length": str(content_length),
-                "Content-Type": "audio/mpeg",
-            }
-            return Response(chunk_data, status_code=206, headers=headers)
-
-    data = read_unscrambled_chunk(file_path, 0, file_size)
-    headers = {
-        "Accept-Ranges": "bytes",
-        "Content-Length": str(file_size),
-        "Content-Type": "audio/mpeg",
-    }
-    return Response(data, status_code=200, headers=headers)
-
-if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=8000, log_level="warning")`;
-
-        const blob = new Blob([fallbackContent], { type: "text/x-python;charset=utf-8" });
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
-        link.download = "local_server.py";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+        const msg = currentLang === 'ar'
+          ? "تعذر تنزيل local_server.py تلقائياً. سيتم فتح رابط الملف مباشرة من GitHub."
+          : "Could not download local_server.py automatically. Opening the direct GitHub file link.";
+        alert(msg);
+        window.open(SERVER_RAW_URL, "_blank", "noopener");
       }
     }
 
