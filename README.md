@@ -46,6 +46,10 @@
 - **Not a Downloader:** This tool is strictly a real-time in-browser filter, not an audio downloader.
 - **Encrypted Storage:** Temporary cached audio files (`.nq`) are encrypted, automatically purged after expiry, and cannot be played with standard media players (VLC, etc.). Tampering with these files for offline hoarding violates the intended purpose of this project.
 
+### 🛡️ License & Branding
+The source code is licensed under the [MIT License](./LICENSE).
+However, the **Naqawa / نقاوة** name, the **`naqawa.png`** logo, and official branding are **not** covered by the MIT License. See [`TRADEMARK.md`](./TRADEMARK.md) for fork and branding guidelines.
+
 ### 📖 Official Website & Interactive Guide:
 Visit the official website to explore interactive setup commands and full guides:  
 👉 **[https://naqawa.pages.dev/](https://naqawa.pages.dev/)**
@@ -81,6 +85,10 @@ Visit the official website to explore interactive setup commands and full guides
 ### ⚖️ إخلاء مسؤولية واستخدام الكاش المحلي
 - **ليست أداة تنزيل:** هذا المشروع مصمم حصرياً كمرشح صوتي لحظي داخل المتصفح، وليس برنامجاً لسحب أو حفظ المقاطع.
 - **حماية الكاش:** ملفات التخزين المؤقت (`.nq`) مشفّرة وتُحذف تلقائياً بعد انتهاء صلاحيتها، ولا تعمل على مشغلات الوسائط التقليدية (مثل VLC). محاولة فكها أو استخراجها والاستماع إليها خارج المتصفح تتعارض كلياً مع الغرض الأخلاقي للمشروع.
+
+### 🛡️ الرخصة وحقوق الاسم والشعار
+الكود المصدري مرخّص تحت [رخصة MIT](./LICENSE).
+أما اسم **نقاوة / Naqawa** وشعار **`naqawa.png`** والهوية الرسمية فليست مشمولة بالرخصة؛ راجع ملف [`TRADEMARK.md`](./TRADEMARK.md) لمعرفة شروط التفريع (`Fork`) واستخدام الهوية.
 
 ### 📖 الموقع الرسمي والشرح التفاعلي:
 تفضل بزيارة الموقع الرسمي للاطلاع على الشرح التفاعلي وأوامر التثبيت:  
