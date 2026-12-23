@@ -918,6 +918,17 @@ for _ in range(180):
         public_url = match.group(0)
         break
 
+# تفريغ مخرجات cloudflared في خيط خلفي حتى لا يمتلئ الـ pipe ويتجمد النفق في الجلسات الطويلة
+def _drain_tunnel_output(pipe):
+    try:
+        for _ in pipe:
+            pass
+    except Exception:
+        pass
+
+if tunnel.stdout is not None:
+    threading.Thread(target=_drain_tunnel_output, args=(tunnel.stdout,), daemon=True).start()
+
 print("\n" + "=" * 64)
 print(f"🖥️ الجهاز المستخدم: {local_server.DEVICE.upper()}")
 print(f"🔗 رابط خادم السحابة (HTTPS):\n{public_url or 'تعذر استخراج الرابط'}")

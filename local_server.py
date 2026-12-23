@@ -10,13 +10,16 @@ import hmac
 import os
 import re
 import shutil
+import signal
 import struct
 import subprocess
 import sys
 import tempfile
 import threading
 import time
+import uuid
 from contextlib import asynccontextmanager
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterator, Optional
 from urllib.parse import parse_qs, urlparse
@@ -30,7 +33,7 @@ from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, Query, Requ
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response, StreamingResponse
 
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 TICKET_TTL_SECONDS = 6 * 3600
 
 # Encrypted cache binary format (NQA1)
@@ -48,6 +51,80 @@ YOUTUBE_HOSTS = {
     "youtu.be",
     "www.youtube-nocookie.com",
 }
+
+
+class TaskCancelledError(Exception):
+    """Raised when a user cancels an active or queued processing task."""
+
+
+class VideoRejectedError(Exception):
+    """Raised when a video is unsupported (e.g. live stream or too long)."""
+
+
+def normalize_lang(lang: Optional[str]) -> str:
+    if lang and lang.strip().lower().startswith("en"):
+        return "en"
+    return "ar"
+
+
+MESSAGES = {
+    "ar": {
+        "auth_error": "رمز الوصول غير صحيح أو مفقود",
+        "invalid_url": "رابط الفيديو غير صالح",
+        "youtube_only": "يسمح بروابط YouTube فقط (HTTPS)",
+        "invalid_video_id": "تعذر استخراج معرّف فيديو صالح",
+        "invalid_id_param": "معرّف الفيديو غير صالح",
+        "task_not_found": "المهمة غير مسجلة",
+        "audio_not_found": "الصوت المعالج غير موجود أو تعذر التحقق منه",
+        "audio_missing": "الصوت المعالج غير موجود",
+        "cache_invalid": "ملف الكاش غير صالح أو منتهي؛ أعد المعالجة",
+        "cache_empty": "ملف الصوت المعالج فارغ",
+        "live_rejected": "البث المباشر أو القادم غير مدعوم للمعالجة.",
+        "duration_rejected": "مدة الفيديو ({minutes} دقيقة) تتجاوز الحد الأقصى المسموح به ({max_minutes} دقيقة).",
+        "stage_registered": "تم تسجيل المهمة...",
+        "stage_queued": "⏳ في قائمة الانتظار · ينتظر انتهاء مقطع آخر...",
+        "stage_downloading": "⬇️ جلب المسار الصوتي مؤقتاً للمعالجة...",
+        "stage_wav": "🎛️ تجهيز الترددات للتحليل (WAV)...",
+        "stage_demucs": "🧠 إزالة الموسيقى مع الاحتفاظ بالكلام البشري...",
+        "stage_cpu_fallback": "⚠️ تعذرت المعالجة على GPU؛ تحويل تلقائي إلى CPU...",
+        "stage_encrypt": "🔐 تجهيز وتشفير الكاش المؤقت...",
+        "stage_cancelled": "تم إلغاء المعالجة.",
+        "download_failed": "تعذر سحب المسار الصوتي مؤقتاً من YouTube",
+        "vocals_missing": "لم يعثر المحرك على مسار الكلام البشري الناتج",
+        "process_timeout": "انتهت مهلة معالجة الأمر.",
+    },
+    "en": {
+        "auth_error": "Invalid or missing access token.",
+        "invalid_url": "Invalid video URL.",
+        "youtube_only": "Only YouTube HTTPS URLs are allowed.",
+        "invalid_video_id": "Could not extract a valid YouTube video ID.",
+        "invalid_id_param": "Invalid video ID.",
+        "task_not_found": "Task not found.",
+        "audio_not_found": "Processed audio not found or failed verification.",
+        "audio_missing": "Processed audio not found.",
+        "cache_invalid": "Cache file is invalid or expired; please reprocess.",
+        "cache_empty": "Processed audio file is empty.",
+        "live_rejected": "Live streams and upcoming broadcasts are not supported.",
+        "duration_rejected": "Video duration ({minutes} min) exceeds the maximum allowed limit ({max_minutes} min).",
+        "stage_registered": "Task registered...",
+        "stage_queued": "⏳ Queued · waiting for the current video to finish...",
+        "stage_downloading": "⬇️ Fetching temporary audio track for processing...",
+        "stage_wav": "🎛️ Preparing audio stream (WAV)...",
+        "stage_demucs": "🧠 Removing music while preserving speech...",
+        "stage_cpu_fallback": "⚠️ GPU processing failed; falling back to CPU...",
+        "stage_encrypt": "🔐 Encrypting temporary cache...",
+        "stage_cancelled": "Processing cancelled.",
+        "download_failed": "Could not fetch temporary audio track from YouTube",
+        "vocals_missing": "Separation engine did not produce a vocals track.",
+        "process_timeout": "Command timed out.",
+    },
+}
+
+
+def t(lang: str, key: str, **kwargs) -> str:
+    lang_code = normalize_lang(lang)
+    template = MESSAGES[lang_code].get(key, MESSAGES["ar"].get(key, key))
+    return template.format(**kwargs) if kwargs else template
 
 
 def find_ffmpeg() -> str:
@@ -72,6 +149,21 @@ parser.add_argument(
     "--max-cache-hours",
     type=int,
     default=int(os.getenv("NAQAWA_CACHE_MAX_AGE_HOURS", "48")),
+)
+parser.add_argument(
+    "--max-cache-mb",
+    type=int,
+    default=int(os.getenv("NAQAWA_CACHE_MAX_MB", "4096")),
+)
+parser.add_argument(
+    "--cleanup-interval-minutes",
+    type=int,
+    default=int(os.getenv("NAQAWA_CLEANUP_INTERVAL_MINUTES", "30")),
+)
+parser.add_argument(
+    "--max-duration-seconds",
+    type=int,
+    default=int(os.getenv("NAQAWA_MAX_DURATION_SECONDS", "7200")),
 )
 parser.add_argument(
     "--require-token",
@@ -219,7 +311,7 @@ def make_chunk_aad(plaintext_size: int, chunk_index: int) -> bytes:
     return NQ_MAGIC + struct.pack(">QI", plaintext_size, chunk_index)
 
 
-def encrypt_file(source: Path, destination: Path) -> None:
+def encrypt_file(source: Path, destination: Path, cancel_event: Optional[threading.Event] = None) -> None:
     plaintext_size = source.stat().st_size
     nonce_prefix = os.urandom(8)
     header = HEADER_STRUCT.pack(NQ_MAGIC, NQ_CHUNK_SIZE, plaintext_size, nonce_prefix, b"\x00" * 8)
@@ -228,6 +320,8 @@ def encrypt_file(source: Path, destination: Path) -> None:
         dst.write(header)
         chunk_index = 0
         while True:
+            if cancel_event and cancel_event.is_set():
+                raise TaskCancelledError()
             plain_chunk = src.read(NQ_CHUNK_SIZE)
             if not plain_chunk:
                 break
@@ -316,28 +410,192 @@ def find_cookies_file() -> Optional[str]:
     return None
 
 
-def cleanup_cache(max_age_hours: int = 48) -> None:
-    cutoff = time.time() - max_age_hours * 3600
-    for item in CACHE_DIR.glob("*.nq"):
-        try:
-            if item.stat().st_mtime < cutoff or not is_valid_nq_cache(item):
-                item.unlink(missing_ok=True)
-        except OSError:
-            pass
-    for tmp_file in CACHE_DIR.glob("*.nq.tmp"):
-        try:
-            tmp_file.unlink(missing_ok=True)
-        except OSError:
-            pass
-    for prefix in ("naqawa_*", "temp_*"):
-        for folder in CACHE_DIR.glob(prefix):
-            if folder.is_dir():
-                shutil.rmtree(folder, ignore_errors=True)
+@dataclass
+class TaskContext:
+    video_id: str
+    run_id: str
+    cancel_event: threading.Event = field(default_factory=threading.Event)
+    lang: str = "ar"
+    proc: Optional[subprocess.Popen] = None
+    proc_lock: threading.Lock = field(default_factory=threading.Lock)
+    state: str = "queued"  # queued | processing | done | cancelled | error
 
 
 _task_status: dict[str, dict] = {}
 _task_lock = threading.RLock()
-_active: set[str] = set()
+_active_tasks: dict[str, TaskContext] = {}
+_process_semaphore = threading.Semaphore(1)
+_last_access: dict[str, float] = {}
+_last_access_lock = threading.Lock()
+_cleanup_stop = threading.Event()
+_cleanup_thread: Optional[threading.Thread] = None
+
+STATUS_RETENTION_SECONDS = 2 * 3600
+
+
+def touch_cache_access(video_id: str) -> None:
+    with _last_access_lock:
+        _last_access[video_id] = time.time()
+
+
+def get_cache_access_time(item: Path) -> float:
+    vid = item.stem
+    with _last_access_lock:
+        recorded = _last_access.get(vid)
+    if recorded is not None:
+        return recorded
+    try:
+        return item.stat().st_mtime
+    except OSError:
+        return 0.0
+
+
+def set_task_status(
+    video_id: str,
+    run_id: str,
+    status: str,
+    *,
+    stage_key: Optional[str] = None,
+    detail_key: Optional[str] = None,
+    detail_kwargs: Optional[dict] = None,
+    detail: Optional[str] = None,
+) -> None:
+    with _task_lock:
+        current_ctx = _active_tasks.get(video_id)
+        if current_ctx is not None and current_ctx.run_id != run_id:
+            return
+        entry: dict = {
+            "status": status,
+            "video_id": video_id,
+            "run_id": run_id,
+            "updated_at": time.time(),
+        }
+        if stage_key:
+            entry["stage_key"] = stage_key
+        if detail_key:
+            entry["detail_key"] = detail_key
+            if detail_kwargs:
+                entry["detail_kwargs"] = detail_kwargs
+        if detail is not None:
+            entry["detail"] = detail
+        _task_status[video_id] = entry
+
+
+def format_task_status(entry: dict, lang: str) -> dict:
+    out: dict = {
+        "status": entry.get("status", "error"),
+        "video_id": entry.get("video_id"),
+    }
+    stage_key = entry.get("stage_key")
+    if stage_key:
+        out["stage"] = t(lang, stage_key)
+    detail_key = entry.get("detail_key")
+    if detail_key:
+        out["detail"] = t(lang, detail_key, **(entry.get("detail_kwargs") or {}))
+    elif "detail" in entry and entry["detail"]:
+        out["detail"] = entry["detail"]
+    return out
+
+
+def cleanup_cache(max_age_hours: int = 48, max_cache_mb: int = 4096) -> None:
+    with _task_lock:
+        protected_ids = set(_active_tasks.keys())
+
+    cutoff = time.time() - max_age_hours * 3600 if max_age_hours > 0 else 0
+    valid_files: list[tuple[float, int, Path]] = []
+
+    for item in CACHE_DIR.glob("*.nq"):
+        try:
+            stat = item.stat()
+            if (cutoff and stat.st_mtime < cutoff) or not is_valid_nq_cache(item):
+                item.unlink(missing_ok=True)
+                with _last_access_lock:
+                    _last_access.pop(item.stem, None)
+                continue
+            valid_files.append((get_cache_access_time(item), stat.st_size, item))
+        except OSError:
+            pass
+
+    # LRU size limit eviction
+    if max_cache_mb > 0:
+        max_bytes = max_cache_mb * 1024 * 1024
+        total_bytes = sum(size for _atime, size, _path in valid_files)
+        if total_bytes > max_bytes:
+            valid_files.sort(key=lambda entry: entry[0])  # oldest access first
+            for _atime, size, path in valid_files:
+                if total_bytes <= max_bytes:
+                    break
+                if path.stem in protected_ids:
+                    continue
+                try:
+                    path.unlink(missing_ok=True)
+                    total_bytes -= size
+                    with _last_access_lock:
+                        _last_access.pop(path.stem, None)
+                except OSError:
+                    pass
+
+    # Remove orphaned temp files not owned by an active task
+    for tmp_file in CACHE_DIR.glob("*.nq.tmp"):
+        vid = tmp_file.name.removesuffix(".nq.tmp")
+        if vid in protected_ids:
+            continue
+        try:
+            tmp_file.unlink(missing_ok=True)
+        except OSError:
+            pass
+
+    for prefix in ("naqawa_*", "temp_*"):
+        for folder in CACHE_DIR.glob(prefix):
+            if not folder.is_dir():
+                continue
+            is_protected = any(folder.name.startswith(f"naqawa_{vid}_") for vid in protected_ids)
+            if is_protected:
+                continue
+            shutil.rmtree(folder, ignore_errors=True)
+
+    # Prune old completed task statuses to keep memory bounded
+    now = time.time()
+    with _task_lock:
+        stale_ids = [
+            vid
+            for vid, entry in _task_status.items()
+            if vid not in _active_tasks and (now - entry.get("updated_at", now)) > STATUS_RETENTION_SECONDS
+        ]
+        for vid in stale_ids:
+            _task_status.pop(vid, None)
+
+
+def _periodic_cleanup_loop() -> None:
+    interval_sec = max(60, args.cleanup_interval_minutes * 60)
+    while not _cleanup_stop.wait(interval_sec):
+        try:
+            cleanup_cache(args.max_cache_hours, args.max_cache_mb)
+        except Exception:
+            pass
+
+
+def terminate_process(proc: Optional[subprocess.Popen]) -> None:
+    if proc is None or proc.poll() is not None:
+        return
+    try:
+        if os.name == "nt":
+            subprocess.run(
+                ["taskkill", "/F", "/T", "/PID", str(proc.pid)],
+                capture_output=True,
+                timeout=5,
+            )
+        else:
+            os.killpg(os.getpgid(proc.pid), signal.SIGTERM)
+            try:
+                proc.wait(timeout=2.0)
+            except subprocess.TimeoutExpired:
+                os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+    except Exception:
+        try:
+            proc.kill()
+        except Exception:
+            pass
 
 
 def sign_audio_ticket(video_id: str, expires_at: int) -> str:
@@ -359,12 +617,12 @@ def verify_audio_ticket(video_id: str, ticket: Optional[str]) -> bool:
     return hmac.compare_digest(provided_sig, expected)
 
 
-def authorize(authorization: Optional[str]) -> None:
+def authorize(authorization: Optional[str], lang: str = "ar") -> None:
     if not args.require_token:
         return
     expected = f"Bearer {API_TOKEN}"
     if not authorization or not hmac.compare_digest(authorization, expected):
-        raise HTTPException(status_code=401, detail="رمز الوصول غير صحيح أو مفقود")
+        raise HTTPException(status_code=401, detail=t(lang, "auth_error"))
 
 
 def authorize_audio(video_id: str, authorization: Optional[str], ticket: Optional[str]) -> None:
@@ -375,14 +633,14 @@ def authorize_audio(video_id: str, authorization: Optional[str], ticket: Optiona
     authorize(authorization)
 
 
-def validate_youtube_url(url: str) -> str:
+def validate_youtube_url(url: str, lang: str = "ar") -> str:
     try:
         parsed = urlparse(url)
     except Exception as exc:
-        raise HTTPException(status_code=400, detail="رابط الفيديو غير صالح") from exc
+        raise HTTPException(status_code=400, detail=t(lang, "invalid_url")) from exc
     host = (parsed.hostname or "").lower()
     if parsed.scheme != "https" or host not in YOUTUBE_HOSTS:
-        raise HTTPException(status_code=400, detail="يسمح بروابط YouTube فقط (HTTPS)")
+        raise HTTPException(status_code=400, detail=t(lang, "youtube_only"))
     video_id: Optional[str] = None
     if host == "youtu.be":
         video_id = parsed.path.strip("/").split("/")[0]
@@ -392,15 +650,83 @@ def validate_youtube_url(url: str) -> str:
         match = re.match(r"^/(?:embed|shorts)/([A-Za-z0-9_-]{11})(?:/|$)", parsed.path)
         video_id = match.group(1) if match else None
     if not video_id or not VIDEO_ID_RE.fullmatch(video_id):
-        raise HTTPException(status_code=400, detail="تعذر استخراج معرّف فيديو صالح")
+        raise HTTPException(status_code=400, detail=t(lang, "invalid_video_id"))
     return video_id
 
 
-def run_command(command: list[str], timeout: int = 7200) -> None:
-    result = subprocess.run(command, capture_output=True, text=True, timeout=timeout)
-    if result.returncode != 0:
-        detail = (result.stderr or result.stdout or "unknown error")[-1200:]
-        raise RuntimeError(detail.strip())
+def _drain_stream(stream, buffer: list[str], max_chars: int = 4000) -> None:
+    total = 0
+    try:
+        for chunk in iter(lambda: stream.read(1024), ""):
+            if not chunk:
+                break
+            buffer.append(chunk)
+            total += len(chunk)
+            while total > max_chars and buffer:
+                removed = buffer.pop(0)
+                total -= len(removed)
+    except Exception:
+        pass
+    finally:
+        try:
+            stream.close()
+        except Exception:
+            pass
+
+
+def run_cancellable_command(
+    command: list[str],
+    ctx: TaskContext,
+    timeout: int = 7200,
+) -> tuple[int, str, str]:
+    if ctx.cancel_event.is_set():
+        raise TaskCancelledError()
+
+    popen_kwargs: dict = {
+        "stdout": subprocess.PIPE,
+        "stderr": subprocess.PIPE,
+        "text": True,
+        "errors": "replace",
+    }
+    if os.name == "nt":
+        popen_kwargs["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP
+    else:
+        popen_kwargs["start_new_session"] = True
+
+    proc = subprocess.Popen(command, **popen_kwargs)
+    with ctx.proc_lock:
+        if ctx.cancel_event.is_set():
+            terminate_process(proc)
+            raise TaskCancelledError()
+        ctx.proc = proc
+
+    stdout_buf: list[str] = []
+    stderr_buf: list[str] = []
+    t_out = threading.Thread(target=_drain_stream, args=(proc.stdout, stdout_buf), daemon=True)
+    t_err = threading.Thread(target=_drain_stream, args=(proc.stderr, stderr_buf), daemon=True)
+    t_out.start()
+    t_err.start()
+
+    deadline = time.monotonic() + timeout
+    try:
+        while True:
+            rc = proc.poll()
+            if rc is not None:
+                break
+            if ctx.cancel_event.is_set():
+                terminate_process(proc)
+                raise TaskCancelledError()
+            if time.monotonic() >= deadline:
+                terminate_process(proc)
+                raise RuntimeError(t(ctx.lang, "process_timeout"))
+            time.sleep(0.2)
+    finally:
+        with ctx.proc_lock:
+            ctx.proc = None
+        t_out.join(timeout=1.5)
+        t_err.join(timeout=1.5)
+
+    return rc, "".join(stdout_buf), "".join(stderr_buf)
 
 
 class _SilentYtdlLogger:
@@ -435,10 +761,39 @@ def find_js_runtimes() -> dict[str, dict[str, str]]:
     return runtimes
 
 
-def download_audio_safe(video_id: str, raw_template: str, work_dir: Path) -> str:
+def _validate_video_metadata(info: Optional[dict], lang: str) -> dict:
+    if not isinstance(info, dict):
+        raise RuntimeError(t(lang, "download_failed"))
+    if "entries" in info:
+        entries = [entry for entry in (info.get("entries") or []) if isinstance(entry, dict)]
+        if not entries:
+            raise RuntimeError(t(lang, "download_failed"))
+        info = entries[0]
+
+    live_status = str(info.get("live_status") or "").lower()
+    if info.get("is_live") or live_status in ("is_live", "is_upcoming"):
+        raise VideoRejectedError("live_rejected")
+
+    duration = info.get("duration")
+    if (
+        isinstance(duration, (int, float))
+        and args.max_duration_seconds > 0
+        and duration > args.max_duration_seconds
+    ):
+        raise VideoRejectedError(
+            f"duration_rejected:{int(round(duration / 60))}:{max(1, args.max_duration_seconds // 60)}"
+        )
+    return info
+
+
+def download_audio_safe(video_id: str, raw_template: str, work_dir: Path, ctx: TaskContext) -> str:
     canonical_url = f"https://www.youtube.com/watch?v={video_id}"
     cookie_file = find_cookies_file()
     js_runtimes = find_js_runtimes()
+
+    def progress_hook(_d: dict) -> None:
+        if ctx.cancel_event.is_set():
+            raise TaskCancelledError()
 
     # (player_client override or None=yt-dlp defaults, use_cookies, use_remote_ejs)
     profiles: list[tuple[Optional[list[str]], bool, bool]] = [
@@ -458,6 +813,8 @@ def download_audio_safe(video_id: str, raw_template: str, work_dir: Path) -> str
 
     last_err = ""
     for clients, use_cookies, use_remote_ejs in profiles:
+        if ctx.cancel_event.is_set():
+            raise TaskCancelledError()
         for leftover in work_dir.glob("raw.*"):
             try:
                 leftover.unlink(missing_ok=True)
@@ -475,6 +832,7 @@ def download_audio_safe(video_id: str, raw_template: str, work_dir: Path) -> str
                 "fragment_retries": 3,
                 "ffmpeg_location": FFMPEG_BIN,
                 "logger": _SilentYtdlLogger(),
+                "progress_hooks": [progress_hook],
             }
             if js_runtimes:
                 opts["js_runtimes"] = js_runtimes
@@ -486,7 +844,14 @@ def download_audio_safe(video_id: str, raw_template: str, work_dir: Path) -> str
                 opts["cookiefile"] = cookie_file
 
             with yt_dlp.YoutubeDL(opts) as ydl:
-                ydl.download([canonical_url])
+                raw_info = ydl.extract_info(canonical_url, download=False)
+                if ctx.cancel_event.is_set():
+                    raise TaskCancelledError()
+                valid_info = _validate_video_metadata(raw_info, ctx.lang)
+                ydl.process_ie_result(valid_info, download=True)
+
+            if ctx.cancel_event.is_set():
+                raise TaskCancelledError()
 
             downloaded = [
                 p for p in glob.glob(str(work_dir / "raw.*"))
@@ -494,31 +859,60 @@ def download_audio_safe(video_id: str, raw_template: str, work_dir: Path) -> str
             ]
             if downloaded:
                 return downloaded[0]
+        except (TaskCancelledError, VideoRejectedError):
+            raise
         except Exception as exc:
+            if ctx.cancel_event.is_set():
+                raise TaskCancelledError() from exc
             last_err = str(exc)
             continue
 
-    raise RuntimeError(f"تعذر سحب المسار الصوتي مؤقتاً من YouTube: {last_err[-600:]}")
+    raise RuntimeError(f"{t(ctx.lang, 'download_failed')}: {last_err[-600:]}")
 
-def background_processor(video_id: str) -> None:
-    work_dir = Path(tempfile.mkdtemp(prefix=f"naqawa_{video_id}_", dir=CACHE_DIR))
-    raw_template = str(work_dir / "raw.%(ext)s")
+
+def background_processor(ctx: TaskContext) -> None:
+    video_id = ctx.video_id
+    run_id = ctx.run_id
+    work_dir: Optional[Path] = None
     cached = CACHE_DIR / f"{video_id}.nq"
+    temp_cache = cached.with_suffix(".nq.tmp")
+    acquired = False
+
     try:
-        with _task_lock:
-            _task_status[video_id] = {"status": "processing", "stage": "⬇️ جلب المسار الصوتي مؤقتاً للمعالجة..."}
-        raw_file = download_audio_safe(video_id, raw_template, work_dir)
+        if ctx.cancel_event.is_set():
+            raise TaskCancelledError()
+
+        # Single-job concurrency guard (queue) to prevent GPU/RAM OOM
+        acquired = _process_semaphore.acquire(blocking=False)
+        if not acquired:
+            ctx.state = "queued"
+            set_task_status(video_id, run_id, "queued", stage_key="stage_queued")
+            while not acquired:
+                if ctx.cancel_event.is_set():
+                    raise TaskCancelledError()
+                acquired = _process_semaphore.acquire(timeout=0.3)
+
+        if ctx.cancel_event.is_set():
+            raise TaskCancelledError()
+
+        ctx.state = "processing"
+        work_dir = Path(tempfile.mkdtemp(prefix=f"naqawa_{video_id}_", dir=CACHE_DIR))
+        raw_template = str(work_dir / "raw.%(ext)s")
+
+        set_task_status(video_id, run_id, "processing", stage_key="stage_downloading")
+        raw_file = download_audio_safe(video_id, raw_template, work_dir, ctx)
 
         wav_file = work_dir / "input.wav"
-        with _task_lock:
-            _task_status[video_id] = {"status": "processing", "stage": "🎛️ تجهيز الترددات للتحليل (WAV)..."}
-        run_command([FFMPEG_BIN, "-y", "-i", raw_file, "-vn", "-ar", "44100", "-ac", "2", str(wav_file)])
+        set_task_status(video_id, run_id, "processing", stage_key="stage_wav")
+        rc, out, err = run_cancellable_command(
+            [FFMPEG_BIN, "-y", "-i", raw_file, "-vn", "-ar", "44100", "-ac", "2", str(wav_file)],
+            ctx,
+            timeout=7200,
+        )
+        if rc != 0:
+            raise RuntimeError((err or out or "FFmpeg WAV conversion failed")[-1200:].strip())
 
-        with _task_lock:
-            _task_status[video_id] = {
-                "status": "processing",
-                "stage": "🧠 إزالة الموسيقى مع الاحتفاظ بالكلام البشري...",
-            }
+        set_task_status(video_id, run_id, "processing", stage_key="stage_demucs")
         base_cmd = [
             sys.executable,
             "-m",
@@ -532,41 +926,87 @@ def background_processor(video_id: str) -> None:
             "-o",
             str(work_dir),
         ]
-        result = subprocess.run(base_cmd + ["-d", DEVICE, str(wav_file)], capture_output=True, text=True, timeout=14400)
-        if result.returncode != 0 and DEVICE == "cuda":
-            with _task_lock:
-                _task_status[video_id] = {
-                    "status": "processing",
-                    "stage": "⚠️ تعذرت المعالجة على GPU؛ تحويل تلقائي إلى CPU...",
-                }
-            result = subprocess.run(base_cmd + ["-d", "cpu", str(wav_file)], capture_output=True, text=True, timeout=14400)
-        if result.returncode != 0:
-            raise RuntimeError((result.stderr or result.stdout or "Demucs failed")[-1200:])
+        rc, out, err = run_cancellable_command(
+            base_cmd + ["-d", DEVICE, str(wav_file)],
+            ctx,
+            timeout=14400,
+        )
+        if rc != 0 and DEVICE == "cuda" and not ctx.cancel_event.is_set():
+            set_task_status(video_id, run_id, "processing", stage_key="stage_cpu_fallback")
+            rc, out, err = run_cancellable_command(
+                base_cmd + ["-d", "cpu", str(wav_file)],
+                ctx,
+                timeout=14400,
+            )
+        if ctx.cancel_event.is_set():
+            raise TaskCancelledError()
+        if rc != 0:
+            raise RuntimeError((err or out or "Demucs failed")[-1200:].strip())
 
         vocals = glob.glob(str(work_dir / "**" / "vocals.wav"), recursive=True)
         if not vocals:
-            raise RuntimeError("لم يعثر المحرك على مسار الكلام البشري الناتج")
+            raise RuntimeError(t(ctx.lang, "vocals_missing"))
 
-        with _task_lock:
-            _task_status[video_id] = {"status": "processing", "stage": "🔐 تجهيز وتشفير الكاش المؤقت..."}
+        set_task_status(video_id, run_id, "processing", stage_key="stage_encrypt")
         mp3_file = work_dir / "vocals.mp3"
-        run_command([FFMPEG_BIN, "-y", "-i", vocals[0], "-codec:a", "libmp3lame", "-b:a", "192k", str(mp3_file)])
+        rc, out, err = run_cancellable_command(
+            [FFMPEG_BIN, "-y", "-i", vocals[0], "-codec:a", "libmp3lame", "-b:a", "192k", str(mp3_file)],
+            ctx,
+            timeout=7200,
+        )
+        if rc != 0:
+            raise RuntimeError((err or out or "FFmpeg MP3 encoding failed")[-1200:].strip())
 
-        temp_cache = cached.with_suffix(".nq.tmp")
-        encrypt_file(mp3_file, temp_cache)
+        encrypt_file(mp3_file, temp_cache, cancel_event=ctx.cancel_event)
+        if ctx.cancel_event.is_set():
+            raise TaskCancelledError()
+
         os.replace(temp_cache, cached)
-
-        with _task_lock:
-            _task_status[video_id] = {"status": "ready", "video_id": video_id}
+        touch_cache_access(video_id)
+        ctx.state = "done"
+        set_task_status(video_id, run_id, "ready")
         print(f"✅ تمت معالجة المقطع بنجاح: {video_id}")
+    except TaskCancelledError:
+        ctx.state = "cancelled"
+        try:
+            temp_cache.unlink(missing_ok=True)
+        except OSError:
+            pass
+        set_task_status(video_id, run_id, "cancelled", stage_key="stage_cancelled")
+        print(f"⏹️ تم إلغاء معالجة المقطع: {video_id}")
+    except VideoRejectedError as exc:
+        ctx.state = "error"
+        reason = str(exc)
+        if reason == "live_rejected":
+            set_task_status(video_id, run_id, "error", detail_key="live_rejected")
+        elif reason.startswith("duration_rejected:"):
+            _tag, minutes, max_minutes = reason.split(":", 2)
+            set_task_status(
+                video_id,
+                run_id,
+                "error",
+                detail_key="duration_rejected",
+                detail_kwargs={"minutes": minutes, "max_minutes": max_minutes},
+            )
+        else:
+            set_task_status(video_id, run_id, "error", detail=reason[:1500])
+        print(f"⚠️ تم رفض المقطع ({video_id}): {reason}")
     except Exception as exc:
+        ctx.state = "error"
+        try:
+            temp_cache.unlink(missing_ok=True)
+        except OSError:
+            pass
         print(f"❌ خطأ معالجة ({video_id}): {exc}")
-        with _task_lock:
-            _task_status[video_id] = {"status": "error", "detail": str(exc)[:1500]}
+        set_task_status(video_id, run_id, "error", detail=str(exc)[:1500])
     finally:
-        shutil.rmtree(work_dir, ignore_errors=True)
+        if acquired:
+            _process_semaphore.release()
+        if work_dir is not None:
+            shutil.rmtree(work_dir, ignore_errors=True)
         with _task_lock:
-            _active.discard(video_id)
+            if _active_tasks.get(video_id) is ctx:
+                _active_tasks.pop(video_id, None)
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
         gc.collect()
@@ -574,9 +1014,23 @@ def background_processor(video_id: str) -> None:
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    global _cleanup_thread
     ensure_notice_file()
-    cleanup_cache(args.max_cache_hours)
-    yield
+    cleanup_cache(args.max_cache_hours, args.max_cache_mb)
+    _cleanup_stop.clear()
+    _cleanup_thread = threading.Thread(target=_periodic_cleanup_loop, daemon=True)
+    _cleanup_thread.start()
+    try:
+        yield
+    finally:
+        _cleanup_stop.set()
+        with _task_lock:
+            ctxs = list(_active_tasks.values())
+        for ctx in ctxs:
+            ctx.cancel_event.set()
+            with ctx.proc_lock:
+                proc = ctx.proc
+            terminate_process(proc)
 
 
 app = FastAPI(title="Naqawa API", version=VERSION, lifespan=lifespan)
@@ -596,6 +1050,9 @@ app.add_middleware(
 
 @app.get("/")
 def health():
+    with _task_lock:
+        active_count = sum(1 for c in _active_tasks.values() if c.state == "processing")
+        queued_count = sum(1 for c in _active_tasks.values() if c.state == "queued")
     return {
         "status": "online",
         "service": "naqawa",
@@ -605,6 +1062,10 @@ def health():
         "auth_required": bool(args.require_token),
         "cache_encrypted": True,
         "ffmpeg": FFMPEG_BIN,
+        "max_duration_seconds": args.max_duration_seconds,
+        "max_cache_mb": args.max_cache_mb,
+        "active_jobs": active_count,
+        "queued_jobs": queued_count,
     }
 
 
@@ -613,51 +1074,117 @@ def health():
 def process_video(
     url: str,
     background_tasks: BackgroundTasks,
+    lang: Optional[str] = Query(default="ar"),
     authorization: Optional[str] = Header(default=None),
 ):
-    authorize(authorization)
-    video_id = validate_youtube_url(url)
+    req_lang = normalize_lang(lang)
+    authorize(authorization, req_lang)
+    video_id = validate_youtube_url(url, req_lang)
     cached = CACHE_DIR / f"{video_id}.nq"
     if cached.is_file():
         if is_valid_nq_cache(cached):
+            touch_cache_access(video_id)
             return {"status": "ready", "video_id": video_id}
         cached.unlink(missing_ok=True)
     with _task_lock:
-        if video_id in _active:
-            return {"status": "processing", "video_id": video_id, **_task_status.get(video_id, {})}
-        _active.add(video_id)
-        _task_status[video_id] = {"status": "processing", "stage": "تم تسجيل المهمة..."}
-    background_tasks.add_task(background_processor, video_id)
-    return {"status": "processing", "video_id": video_id}
+        existing_ctx = _active_tasks.get(video_id)
+        if existing_ctx and not existing_ctx.cancel_event.is_set():
+            existing_status = _task_status.get(video_id)
+            if existing_status:
+                return format_task_status(existing_status, req_lang)
+            return {"status": existing_ctx.state, "video_id": video_id}
+        run_id = uuid.uuid4().hex
+        ctx = TaskContext(video_id=video_id, run_id=run_id, lang=req_lang)
+        _active_tasks[video_id] = ctx
+        _task_status[video_id] = {
+            "status": "processing",
+            "video_id": video_id,
+            "run_id": run_id,
+            "stage_key": "stage_registered",
+            "updated_at": time.time(),
+        }
+    background_tasks.add_task(background_processor, ctx)
+    return {"status": "processing", "video_id": video_id, "stage": t(req_lang, "stage_registered")}
 
 
 @app.get("/status/{video_id}")
-def status(video_id: str, authorization: Optional[str] = Header(default=None)):
-    authorize(authorization)
+def status(
+    video_id: str,
+    lang: Optional[str] = Query(default="ar"),
+    authorization: Optional[str] = Header(default=None),
+):
+    req_lang = normalize_lang(lang)
+    authorize(authorization, req_lang)
     if not VIDEO_ID_RE.fullmatch(video_id):
-        raise HTTPException(status_code=400, detail="معرّف الفيديو غير صالح")
+        raise HTTPException(status_code=400, detail=t(req_lang, "invalid_id_param"))
     cached = CACHE_DIR / f"{video_id}.nq"
-    if cached.is_file():
+    with _task_lock:
+        is_active = video_id in _active_tasks
+        data = _task_status.get(video_id)
+    if cached.is_file() and not is_active:
         if is_valid_nq_cache(cached):
+            touch_cache_access(video_id)
             return {"status": "ready", "video_id": video_id}
         cached.unlink(missing_ok=True)
-    with _task_lock:
-        data = _task_status.get(video_id)
     if data:
-        return data
-    return JSONResponse(status_code=404, content={"status": "error", "detail": "المهمة غير مسجلة"})
+        return format_task_status(data, req_lang)
+    return JSONResponse(status_code=404, content={"status": "error", "detail": t(req_lang, "task_not_found")})
+
+
+@app.post("/cancel/{video_id}")
+def cancel_task(
+    video_id: str,
+    lang: Optional[str] = Query(default="ar"),
+    authorization: Optional[str] = Header(default=None),
+):
+    req_lang = normalize_lang(lang)
+    authorize(authorization, req_lang)
+    if not VIDEO_ID_RE.fullmatch(video_id):
+        raise HTTPException(status_code=400, detail=t(req_lang, "invalid_id_param"))
+
+    proc_to_kill: Optional[subprocess.Popen] = None
+    was_active = False
+    with _task_lock:
+        ctx = _active_tasks.get(video_id)
+        if ctx is not None:
+            was_active = True
+            ctx.cancel_event.set()
+            with ctx.proc_lock:
+                proc_to_kill = ctx.proc
+            _task_status[video_id] = {
+                "status": "cancelled",
+                "video_id": video_id,
+                "run_id": ctx.run_id,
+                "stage_key": "stage_cancelled",
+                "updated_at": time.time(),
+            }
+
+    if proc_to_kill is not None:
+        terminate_process(proc_to_kill)
+
+    return {
+        "cancelled": True,
+        "video_id": video_id,
+        "was_active": was_active,
+        "stage": t(req_lang, "stage_cancelled"),
+    }
 
 
 @app.post("/audio-ticket/{video_id}")
-def create_audio_ticket(video_id: str, authorization: Optional[str] = Header(default=None)):
-    authorize(authorization)
+def create_audio_ticket(
+    video_id: str,
+    lang: Optional[str] = Query(default="ar"),
+    authorization: Optional[str] = Header(default=None),
+):
+    req_lang = normalize_lang(lang)
+    authorize(authorization, req_lang)
     if not VIDEO_ID_RE.fullmatch(video_id):
-        raise HTTPException(status_code=400, detail="معرّف الفيديو غير صالح")
+        raise HTTPException(status_code=400, detail=t(req_lang, "invalid_id_param"))
     cached = CACHE_DIR / f"{video_id}.nq"
     if not is_valid_nq_cache(cached):
         if cached.is_file():
             cached.unlink(missing_ok=True)
-        raise HTTPException(status_code=404, detail="الصوت المعالج غير موجود أو تعذر التحقق منه")
+        raise HTTPException(status_code=404, detail=t(req_lang, "audio_not_found"))
     if not args.require_token:
         return {"ticket": None, "expires_in": 0}
     expires_at = int(time.time()) + TICKET_TTL_SECONDS
@@ -674,20 +1201,22 @@ def stream_audio(
 ):
     authorize_audio(video_id, authorization, ticket)
     if not VIDEO_ID_RE.fullmatch(video_id):
-        raise HTTPException(status_code=400, detail="معرّف الفيديو غير صالح")
+        raise HTTPException(status_code=400, detail=t("ar", "invalid_id_param"))
     path = CACHE_DIR / f"{video_id}.nq"
     if not path.is_file():
-        raise HTTPException(status_code=404, detail="الصوت المعالج غير موجود")
+        raise HTTPException(status_code=404, detail=t("ar", "audio_missing"))
 
     try:
         chunk_size, plaintext_size, nonce_prefix = read_nq_header(path)
     except (OSError, ValueError):
         path.unlink(missing_ok=True)
-        raise HTTPException(status_code=404, detail="ملف الكاش غير صالح أو منتهي؛ أعد المعالجة")
+        raise HTTPException(status_code=404, detail=t("ar", "cache_invalid"))
 
     if plaintext_size == 0:
         path.unlink(missing_ok=True)
-        raise HTTPException(status_code=500, detail="ملف الصوت المعالج فارغ")
+        raise HTTPException(status_code=500, detail=t("ar", "cache_empty"))
+
+    touch_cache_access(video_id)
 
     range_header = request.headers.get("range")
     start, end, status_code = 0, plaintext_size - 1, 200
@@ -731,6 +1260,8 @@ if __name__ == "__main__":
     print(f"🔥 تم تشغيل محرك نقاوة | المعالجة عبر: [{DEVICE.upper()}]")
     print(f"📁 مجلد الكاش المؤقت: {CACHE_DIR}")
     print(f"🎬 FFmpeg: {FFMPEG_BIN}")
+    print(f"⏱️ الحد الأقصى لمدة الفيديو: {args.max_duration_seconds}s (0 = بلا حد)")
+    print(f"💾 الحد الأقصى لحجم الكاش: {args.max_cache_mb} MB (0 = بلا حد)")
     print(f"🔑 حماية رمز الوصول: {'مفعّلة' if args.require_token else 'معطّلة (محلي)'}")
     print("=" * 60)
     uvicorn.run(app, host=args.host, port=args.port, log_level="warning")
